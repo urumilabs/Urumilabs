@@ -762,6 +762,18 @@ html.js .rail-card[data-reveal] { transition: transform .9s cubic-bezier(.2,.8,.
 [hidden] { display: none !important; }
 .hero.on-fighter{cursor:pointer}
 
+/* product screenshots: real images fill the frame from the top-left, click opens full size */
+.frame-body:has(img) { padding: 0; position: relative; overflow: hidden; }
+.frame-body .shot-open { position: absolute; inset: 0; display: block; cursor: zoom-in; }
+.frame-body img { object-position: left top; }
+.shot-open:focus-visible { outline: 2px solid var(--blue, #4C6FFF); outline-offset: -2px; }
+@media (min-width: 900px) { .shots-grid--two { grid-template-columns: repeat(2, 1fr); } }
+
+/* utility pages (contact, support, sign in): a short header, so the useful part starts on the first screen */
+.page-head.page-head--compact { padding-block: clamp(44px, 5vw, 64px) clamp(28px, 3.5vw, 40px); }
+.page-head--compact h1 { font-size: var(--step-4); max-width: 24ch; margin-top: 10px; }
+.page-head--compact .lede { margin-top: 12px; font-size: var(--step-0); }
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Urumi","url":"https://urumilabs.com/","logo":"https://urumilabs.com/favicon.svg"}
@@ -968,7 +980,7 @@ html.js .rail-card[data-reveal] { transition: transform .9s cubic-bezier(.2,.8,.
         </div>
         <p style="margin-top:18px"><span class="status status--available" data-cfg="products.0.statusNote"></span></p>
       </div>
-      <div data-render="screenshot" data-shot="dailies"></div>
+      <div data-render="screenshot" data-shot="schedule"></div>
     </div>
   </div>
 
@@ -1027,10 +1039,11 @@ html.js .rail-card[data-reveal] { transition: transform .9s cubic-bezier(.2,.8,.
   <div class="band band--soft">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">See it</span>
-        <h2>Screens</h2>
+        <span class="eyebrow">Inside ShotTrack</span>
+        <h2>From one-click plan to final delivery.</h2>
+        <p class="muted">Shown with demo data. Click any screen to see it full size.</p>
       </div>
-      <div class="shots-grid" data-render="screenshots"></div>
+      <div class="shots-grid" data-render="screenshots" data-skip="schedule"></div>
     </div>
   </div>
 
@@ -1116,6 +1129,16 @@ html.js .rail-card[data-reveal] { transition: transform .9s cubic-bezier(.2,.8,.
       <div class="feature-groups" data-render="features" data-product="profitery"></div>
     </div>
   </div>
+  <div class="band band--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Inside Profitery</span>
+        <h2>Every screen answers one question.</h2>
+        <p class="muted">Shown with demo data. Click any screen to see it full size.</p>
+      </div>
+      <div class="shots-grid shots-grid--two" data-render="screenshots" data-product="profitery" data-skip="pf-dashboard"></div>
+    </div>
+  </div>
   <div class="band band--forge">
     <canvas class="sparks" aria-hidden="true"></canvas>
     <div class="wrap split split--even forge-grid">
@@ -1156,7 +1179,7 @@ html.js .rail-card[data-reveal] { transition: transform .9s cubic-bezier(.2,.8,.
 
 <!-- ================= SIGN IN ================= -->
 <section data-page="signin" data-title="Sign in · Urumi" data-desc="Sign in to your Urumi product: ShotTrack in the browser, Profitery on Windows.">
-  <div class="band--deep page-head">
+  <div class="band--deep page-head page-head--compact">
     <div class="wrap">
       <span class="eyebrow">Sign in</span>
       <h1>Which product are you signing in to?</h1>
@@ -1248,7 +1271,7 @@ html.js .rail-card[data-reveal] { transition: transform .9s cubic-bezier(.2,.8,.
 
 <!-- ================= SUPPORT ================= -->
 <section data-page="support" data-title="Support · Urumi" data-desc="Get help with any Urumi product: ShotTrack, Profitery and more.">
-  <div class="band--deep page-head">
+  <div class="band--deep page-head page-head--compact">
     <div class="wrap">
       <span class="eyebrow">Support</span>
       <h1>Help from the people who build it.</h1>
@@ -1280,7 +1303,7 @@ html.js .rail-card[data-reveal] { transition: transform .9s cubic-bezier(.2,.8,.
 
 <!-- ================= CONTACT ================= -->
 <section data-page="contact" data-title="Contact · Urumi" data-desc="Contact Urumi: book a ShotTrack demo, request Profitery early access, or send a general enquiry.">
-  <div class="band--deep page-head">
+  <div class="band--deep page-head page-head--compact">
     <div class="wrap">
       <span class="eyebrow">Contact</span>
       <h1>Let's talk about your work.</h1>
@@ -1298,7 +1321,7 @@ html.js .rail-card[data-reveal] { transition: transform .9s cubic-bezier(.2,.8,.
         <li><span class="k">City</span><span class="v" data-cfg="company.city"></span></li>
       </ul>
 
-      <form class="card-form" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
+      <form class="card-form" id="contact-form" data-land name="contact" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
         <input type="hidden" name="form-name" value="contact">
         <div class="field-row">
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
@@ -1439,12 +1462,14 @@ window.URUMI_CONFIG = {
     successMessage: "Thanks. Your message has reached the Urumi team and we'll reply by email."
   },
 
+  // Founder section on the About page: hidden for now.
+  // To bring it back, set show: true and fill in name, role and bio.
   founder: {
-    show: true,
-    name: "Josukutty Francis",
+    show: false,
+    name: "",
     role: "Founder",
-    bio: "VFX production supervisor and lighting lead with years of feature film experience at international studios. Urumi began with ShotTrack, the tool he wanted on his own shows, and now builds for businesses and their teams too.",
-    credits: []   // studio names, if you ever want them shown; [] hides the list
+    bio: "",
+    credits: []
   },
 
   // Product families. Every product belongs to exactly one family.
@@ -1526,7 +1551,12 @@ window.URUMI_CONFIG = {
       { group: "Team", name: "Simple install", status: "early", lead: "One installer, two steps.", body: "A single Windows installer. Your data is kept on the computer and synced to the cloud." }
     ],
     screenshots: [
-      { id: "pf-dashboard", src: "", alt: "Profitery dashboard", caption: "Profitery: orders, margin and sites at a glance." }
+      { id: "pf-dashboard", src: "pf-pulse.webp", alt: "Profitery Pulse: the week's revenue, contribution and operating result, which products made money and which lost it", caption: "Pulse: what the week actually left, and which products made or lost the money." },
+      { id: "pf-sale", src: "pf-sale.webp", alt: "Profitery new sale screen with batch lots, buyer commission, GST and e-invoice", caption: "Sales: lots, buyer commission, GST and e-invoice on one screen." },
+      { id: "pf-profit", src: "pf-profit.webp", alt: "Profitery profitability by product, site and buyer", caption: "Profitability by product, site and buyer, after wastage and commission." },
+      { id: "pf-myday", src: "pf-myday.webp", alt: "Profitery My day page for an accountant, listing the tasks waiting on them", caption: "My day: each role sees only the work that is theirs." },
+      { id: "pf-expenses", src: "pf-expenses.webp", alt: "Profitery expenses split between costs that belong to goods and general running costs", caption: "Expenses: costs that belong to goods reach each product's margin." },
+      { id: "pf-import", src: "pf-import.webp", alt: "Profitery import screen matching an old system's columns to Profitery fields", caption: "Bring your data across from Tally, Zoho, Busy or a spreadsheet." }
     ],
     facts: [
       { value: "1", label: "installer for Windows, set up in two steps" },
@@ -1697,13 +1727,18 @@ window.URUMI_CONFIG = {
       { name: "API and webhooks", body: "A REST API, API keys and webhooks to connect ShotTrack to your pipeline tools." }
     ],
 
-    // Supply real screenshots here (file paths under assets/img/).
+    // Supply real screenshots here (file paths under ).
     // Until a src is set, an honest labelled placeholder is shown.
     screenshots: [
-      { id: "smartplan", src: "", alt: "ShotTrack Smart plan review screen", caption: "Smart plan: the whole show scheduled and assigned in one click, every artist and date editable before you apply." },
-      { id: "dailies", src: "", alt: "ShotTrack Dailies review room", caption: "Dailies: one shot at a time, notes beside the picture." },
-      { id: "showcost", src: "", alt: "ShotTrack Show cost page", caption: "Show cost: spent, forecast at finish, budget and margin." }
+      { id: "schedule", src: "st-schedule.webp", alt: "ShotTrack schedule by artist: every artist's shots laid out across the weeks", caption: "Schedule by artist: who works on what, and when. Drag any bar to change it." },
+      { id: "smartplan", src: "st-smartplan.webp", alt: "ShotTrack Smart plan: schedule the whole show, a sequence or a department, with dates and artists", caption: "Smart plan: the whole show scheduled and assigned in one click. Nothing is saved until you apply." },
+      { id: "dailies", src: "st-dailies.webp", alt: "ShotTrack Dailies review room with the shot playing and notes beside it", caption: "Dailies: one shot at a time, notes beside the picture." },
+      { id: "producer", src: "st-producer.webp", alt: "ShotTrack producer home with every show's delivery, progress and money", caption: "Producer home: every show's delivery, progress and money on one page." },
+      { id: "forecast", src: "st-forecast.webp", alt: "ShotTrack forecast listing deliveries at risk and the fixes it suggests", caption: "Forecast and auto-fix: deliveries at risk, ranked, with the fix to apply." },
+      { id: "showcost", src: "st-showcost.webp", alt: "ShotTrack Show cost page with spend, forecast at finish, budget and margin", caption: "Show cost: spent, forecast at finish, budget and margin." },
+      { id: "crew", src: "st-crew.webp", alt: "ShotTrack Crew planner showing every person's bookings across shows", caption: "Crew planner: every person's bookings across all your shows." }
     ],
+
 
     // Verified facts only. Edit or remove as needed.
     facts: [
@@ -1930,7 +1965,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   };
   function shotFigure(s, pid) {
     var body = s.src
-      ? '<img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" loading="lazy">'
+      ? '<a class="shot-open" href="' + esc(s.src) + '" target="_blank" rel="noopener" aria-label="Open full size: ' + esc(s.alt) + '"><img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" loading="lazy"></a>'
       : '<div class="ph-label"><strong>Screenshot to supply</strong><span>' + esc(s.alt) + '</span></div>';
     return '<figure><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>' + esc(pid || "shottrack") + '</span></div><div class="frame-body">' + body + "</div></div>" +
       "<figcaption>" + esc(s.caption) + "</figcaption></figure>";
@@ -1940,7 +1975,10 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     var s = (pdata(el).screenshots || []).filter(function (x) { return x.id === id; })[0];
     if (s) el.innerHTML = shotFigure(s, pid);
   };
-  R.screenshots = function (el) { var pid = el.getAttribute("data-product") || "shottrack"; el.innerHTML = (pdata(el).screenshots || []).map(function (s) { return shotFigure(s, pid); }).join(""); };
+  R.screenshots = function (el) {
+    var pid = el.getAttribute("data-product") || "shottrack", skip = el.getAttribute("data-skip");
+    el.innerHTML = (pdata(el).screenshots || []).filter(function (s) { return s.id !== skip; }).map(function (s) { return shotFigure(s, pid); }).join("");
+  };
   R.facts = function (el) {
     el.innerHTML = (pdata(el).facts || []).map(function (f) {
       return '<div class="fact"><b>' + esc(f.value) + "</b><span>" + esc(f.label) + "</span></div>";
@@ -1983,16 +2021,27 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       }
     });
     var navName = ["shottrack", "profitery", "people"].indexOf(name) >= 0 ? "products" : name;
-    $all(".nav > a[href^='#'], .nav-products").forEach(function (a) {
+    $all(".nav > a[href^='#']:not(.btn), .nav-products").forEach(function (a) {
       if (a.getAttribute("href") === "#" + navName) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (document.activeElement && document.activeElement.closest && document.activeElement.closest(".mega")) document.activeElement.blur();
     closeMenu();
   }
+  var REDUCE_NAV = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function route(scroll) {
     var h = (location.hash || "").replace(/^#/, "");
     show(h || "home");
-    if (scroll) { window.scrollTo(0, 0); var m = document.getElementById("main"); if (m) m.focus({ preventScroll: true }); }
+    if (scroll) {
+      window.scrollTo(0, 0); var m = document.getElementById("main"); if (m) m.focus({ preventScroll: true });
+      // pages with a main task (the contact form) bring it into view, so nobody has to hunt for it
+      var sec = document.querySelector("main > section.active"), land = sec && sec.querySelector("[data-land]");
+      if (land) setTimeout(function () {
+        var top = land.getBoundingClientRect().top;
+        if (top > window.innerHeight * 0.45) window.scrollTo({ top: Math.max(0, window.scrollY + top - 110), behavior: REDUCE_NAV ? "auto" : "smooth" });
+        var first = land.querySelector("input:not([type=hidden])");
+        if (first && window.matchMedia("(pointer: fine)").matches) first.focus({ preventScroll: true });
+      }, 60);
+    }
   }
   window.addEventListener("hashchange", function () { route(true); });
   route(false);
