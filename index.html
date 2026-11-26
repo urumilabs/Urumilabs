@@ -826,21 +826,29 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
   background: radial-gradient(40% 50% at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,0.10), transparent 70%); }
 @keyframes shotFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 .live-shot .frame-body { position: relative; overflow: hidden; }
-.live-shot .scan { position: absolute; top: 0; bottom: 0; left: -30%; width: 26%; pointer-events: none; mix-blend-mode: screen;
+.live-shot .scan { position: absolute; top: 0; bottom: 0; left: -30%; width: 26%; pointer-events: none; mix-blend-mode: screen; z-index: 3; opacity: 0;
   background: linear-gradient(90deg, transparent, rgba(76,111,255,0.10) 40%, rgba(169,188,255,0.28) 78%, rgba(255,226,170,0.9) 79.5%, rgba(233,194,126,0.25) 81%, transparent);
-  animation: scanGo 5.2s cubic-bezier(.55,.05,.35,1) infinite; }
-@keyframes scanGo { 0% { left: -30%; opacity: 0; } 8% { opacity: 1; } 55% { left: 104%; opacity: 1; } 60%,100% { left: 104%; opacity: 0; } }
+  }
+.live-shot .scan.go { animation: scanGo 1.2s cubic-bezier(.65,0,.35,1) both; }
+@keyframes scanGo { 0% { left: -24%; opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 .live-badge { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 10px; padding: 9px 14px 9px 12px; border-radius: 999px;
   font-size: 12.5px; color: #E8EDFF; background: rgba(10,14,22,0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(169,188,255,0.28); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6); animation: badgePop 5.2s cubic-bezier(.2,.8,.2,1) infinite; white-space: nowrap; max-width: calc(100% - 28px); overflow: hidden; }
+  border: 1px solid rgba(169,188,255,0.28); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6); z-index: 4; white-space: nowrap; max-width: calc(100% - 28px); overflow: hidden; }
 .live-badge i { width: 8px; height: 8px; border-radius: 50%; background: #6FDCA0; box-shadow: 0 0 0 0 rgba(111,220,160,0.6); animation: ping 1.6s infinite; flex: none; }
 .live-badge b { font-weight: 600; color: #fff; }
 .live-badge span { color: #AEB8D0; overflow: hidden; text-overflow: ellipsis; }
 .live-badge em { font-style: normal; font-weight: 700; color: #E9C27E; font-variant-numeric: tabular-nums; }
-@keyframes badgePop { 0%,48% { opacity: 0; transform: translateY(14px) scale(.94); } 56%,92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+.live-badge.pop { animation: badgePop .6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes badgePop { from { opacity: 0; transform: translateY(12px) scale(.94); } to { opacity: 1; transform: none; } }
+.live-badge small { color: #7F8BA6; font-size: 11px; font-variant-numeric: tabular-nums; border-left: 1px solid rgba(255,255,255,0.14); padding-left: 10px; flex: none; }
+.live-shot .frame-body { aspect-ratio: 16 / 10; }
+.ls-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; opacity: 0; z-index: 1; user-select: none; -webkit-user-drag: none; }
+.ls-slide.is-on { opacity: 1; }
+.ls-slide.wipe { z-index: 2; animation: wipeIn 1.2s cubic-bezier(.65,0,.35,1) both; }
+@keyframes wipeIn { from { clip-path: inset(0 100% 0 0); transform: scale(1.03); filter: saturate(1.25) brightness(1.15); } to { clip-path: inset(0 0 0 0); transform: none; filter: none; } }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(111,220,160,0.55); } 80%,100% { box-shadow: 0 0 0 9px rgba(111,220,160,0); } }
 @media (max-width: 600px) { .live-badge { font-size: 11px; } .live-badge span { display: none; } }
-@media (prefers-reduced-motion: reduce) { .live-shot .frame, .live-shot .scan, .live-badge { animation: none; } .live-shot .scan { display: none; } .live-badge { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .live-shot .frame, .live-shot .scan, .live-badge, .ls-slide.wipe { animation: none; } .live-shot .scan { display: none; } .live-badge { opacity: 1; } }
 
 </style>
 <script type="application/ld+json">
@@ -1051,7 +1059,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
         </div>
         <p style="margin-top:18px"><span class="status status--available" data-cfg="products.0.statusNote"></span></p>
       </div>
-      <div data-render="screenshot" data-shot="schedule" data-live data-badge="Smart plan" data-count="157" data-unit="shots scheduled, artists assigned"></div>
+      <div data-render="screenshot" data-shot="schedule" data-live></div>
     </div>
   </div>
 
@@ -1107,16 +1115,6 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
     </div>
   </div>
 
-  <div class="band band--soft">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Inside ShotTrack</span>
-        <h2>From one-click plan to final delivery.</h2>
-        <p class="muted">A quick tour, shown with demo data.</p>
-      </div>
-      <div class="slideshow" data-render="slideshow" data-skip="schedule"></div>
-    </div>
-  </div>
 
   <div class="band">
     <div class="wrap">
@@ -1184,7 +1182,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
         </div>
         <p style="margin-top:18px"><span class="status status--early">Early access</span></p>
       </div>
-      <div data-render="screenshot" data-product="profitery" data-shot="pf-dashboard" data-live data-badge="This week" data-count="409259" data-money data-unit="net revenue · 3 money leaks spotted"></div>
+      <div data-render="screenshot" data-product="profitery" data-shot="pf-dashboard" data-live></div>
     </div>
   </div>
   <div class="band band--tight band--soft">
@@ -1198,16 +1196,6 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
         <p class="muted">Built first with a produce trading company, for any B2B business that buys, sells and runs more than one site.</p>
       </div>
       <div class="feature-groups" data-render="features" data-product="profitery"></div>
-    </div>
-  </div>
-  <div class="band band--soft">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Inside Profitery</span>
-        <h2>Every screen answers one question.</h2>
-        <p class="muted">A quick tour, shown with demo data.</p>
-      </div>
-      <div class="slideshow" data-render="slideshow" data-product="profitery" data-skip="pf-dashboard"></div>
     </div>
   </div>
   <div class="band band--forge">
@@ -2054,25 +2042,41 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     if (s) el.innerHTML = shotFigure(s, pid);
     if (s && el.hasAttribute("data-live")) liveShot(el);
   };
-  // Hero screens feel alive: they float, lean toward the pointer, a light scans across like the app
-  // at work, and a small badge counts up what it just did.
+  // Hero screens play through every screen of the product: a light beam sweeps across and wipes the
+  // next screen in behind it. The window floats and leans toward the pointer; a badge names each screen.
   function liveShot(el) {
-    var body = el.querySelector(".frame-body"), frame = el.querySelector(".frame"); if (!body || !frame) return;
+    var body = el.querySelector(".frame-body"), frame = el.querySelector(".frame"), capEl = el.querySelector("figcaption"); if (!body || !frame) return;
+    var first = el.getAttribute("data-shot"), all = (pdata(el).screenshots || []).filter(function (s) { return s.src; });
+    var list = all.filter(function (s) { return s.id === first; }).concat(all.filter(function (s) { return s.id !== first; }));
+    if (!list.length) return;
     el.classList.add("live-shot");
-    body.insertAdjacentHTML("beforeend", '<span class="scan" aria-hidden="true"></span>' +
-      '<span class="live-badge" aria-hidden="true"><i></i><b>' + esc(el.getAttribute("data-badge")) + '</b><span><em>0</em> ' + esc(el.getAttribute("data-unit")) + "</span></span>");
-    var em = body.querySelector(".live-badge em"), target = +el.getAttribute("data-count") || 0, money = el.hasAttribute("data-money");
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function fmt(n) { n = Math.round(n); if (!money) return n.toLocaleString("en-IN"); return "₹" + n.toLocaleString("en-IN"); }
-    function count() {
-      if (reduce) { em.textContent = fmt(target); return; }
-      var t0 = performance.now(), D = 1300;
-      (function tick(t) { var k = Math.min(1, (t - t0) / D); em.textContent = fmt(target * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); })(t0);
+    function label(s) { return (s.caption || "").split(/[:.,]/)[0]; }
+    function rest(s) { var c = s.caption || "", i = c.indexOf(":"); return i > 0 ? c.slice(i + 1).trim() : ""; }
+    body.innerHTML = list.map(function (s, n) {
+      return '<img class="ls-slide' + (n ? "" : " is-on") + '" src="' + esc(s.src) + '" alt="' + esc(s.alt) + '"' + (n ? ' loading="lazy" aria-hidden="true"' : "") + ' draggable="false">';
+    }).join("") + '<span class="scan" aria-hidden="true"></span>' +
+      '<span class="live-badge" aria-hidden="true"><i></i><b></b><span></span><small></small></span>';
+    var slides = body.querySelectorAll(".ls-slide"), scan = body.querySelector(".scan"), badge = body.querySelector(".live-badge");
+    var bB = badge.querySelector("b"), bS = badge.querySelector("span"), bN = badge.querySelector("small");
+    body.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    var cur = 0, reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, HOLD = 3800;
+    function setBadge() {
+      bB.textContent = label(list[cur]); bS.textContent = rest(list[cur]); bN.textContent = (cur + 1) + " / " + list.length;
+      if (capEl) capEl.textContent = list[cur].caption;
+      badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop");
     }
-    var CYCLE = 5200;
-    if (reduce) { count(); return; }
-    setTimeout(count, CYCLE * 0.55);
-    setInterval(function () { if (!document.hidden && el.offsetParent) setTimeout(count, CYCLE * 0.55); }, CYCLE);
+    setBadge();
+    function next() {
+      var nx = (cur + 1) % list.length, a = slides[cur], b = slides[nx];
+      b.classList.remove("wipe"); void b.offsetWidth; b.classList.add("is-on", "wipe"); b.removeAttribute("aria-hidden");
+      scan.classList.remove("go"); void scan.offsetWidth; scan.classList.add("go");
+      setTimeout(function () { a.classList.remove("is-on", "wipe"); a.setAttribute("aria-hidden", "true"); b.classList.remove("wipe"); }, 1250);
+      cur = nx; setTimeout(setBadge, 650);
+    }
+    if (reduce || list.length < 2) return;
+    // preload the rest so the first wipe never shows a half-loaded picture
+    list.forEach(function (s) { var im = new Image(); im.src = s.src; });
+    setInterval(function () { if (!document.hidden && el.offsetParent) next(); }, HOLD);
     if (window.matchMedia("(pointer: fine)").matches) {
       el.addEventListener("pointermove", function (e) {
         var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
@@ -2082,10 +2086,6 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       el.addEventListener("pointerleave", function () { frame.style.setProperty("--ry", "-4deg"); frame.style.setProperty("--rx", "2deg"); });
     }
   }
-  R.screenshots = function (el) {
-    var pid = el.getAttribute("data-product") || "shottrack", skip = el.getAttribute("data-skip");
-    el.innerHTML = (pdata(el).screenshots || []).filter(function (s) { return s.id !== skip; }).map(function (s) { return shotFigure(s, pid); }).join("");
-  };
   // A product tour: one screen at a time, cross-fading on its own. Pauses while hovered or focused,
   // off-screen or in a background tab; with reduced motion it waits for the dots instead.
   R.slideshow = function (el) {
