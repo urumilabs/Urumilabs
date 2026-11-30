@@ -850,6 +850,12 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
 @media (max-width: 600px) { .live-badge { font-size: 11px; } .live-badge span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .live-shot .frame, .live-shot .scan, .live-badge, .ls-slide.wipe { animation: none; } .live-shot .scan { display: none; } .live-badge { opacity: 1; } }
 
+.contact-list .contact-note { display: block; flex-basis: 100%; font-size: 0.9rem; margin-top: 6px; }
+.contact-list .v a, .support-card .v a { color: inherit; text-decoration: underline; text-decoration-color: rgba(140,165,255,0.5); text-underline-offset: 3px; }
+.contact-list { align-self: start; align-content: start; }
+.contact-list li { align-content: start; }
+.contact-list .contact-note { margin-top: 2px; }
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Urumi","url":"https://urumilabs.com/","logo":"https://urumilabs.com/favicon.svg"}
@@ -1340,9 +1346,9 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
   <div class="band">
     <div class="wrap">
       <div class="support-cards">
-        <div class="support-card"><h3>Email support</h3><p class="muted">For problems, questions and access requests.</p><p class="v"><span data-cfg="company.supportEmail" data-copy></span></p></div>
-        <div class="support-card"><h3>Hours</h3><p class="muted">When the team is available.</p><p><strong data-cfg="company.supportHours"></strong></p></div>
-        <div class="support-card"><h3>Response time</h3><p class="muted">How soon to expect a first reply.</p><p><strong data-cfg="company.supportResponse"></strong></p></div>
+        <div class="support-card"><h3>Email support</h3><p class="muted">For problems, questions and access requests. Tell us which product you use.</p><p class="v"><span data-cfg="company.supportEmail" data-mailto data-copy></span></p></div>
+        <div class="support-card" data-hide-empty="company.supportHours"><h3>Hours</h3><p class="muted">When the team is available.</p><p><strong data-cfg="company.supportHours"></strong></p></div>
+        <div class="support-card" data-hide-empty="company.supportResponse"><h3>Response time</h3><p class="muted">How soon to expect a first reply.</p><p><strong data-cfg="company.supportResponse"></strong></p></div>
         <div class="support-card"><h3>Use the form</h3><p class="muted">Pick "Support" as the enquiry type and tell us which product you use.</p><p><a class="text-link" href="#contact" data-enquiry="Support">Contact support →</a></p></div>
       </div>
     </div>
@@ -1372,11 +1378,8 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
   <div class="band">
     <div class="wrap contact-grid">
       <ul class="contact-list" aria-label="Contact details">
-        <li><span class="k">General enquiries</span><span class="v" data-cfg="company.email" data-copy></span></li>
-        <li><span class="k">Demos and sales</span><span class="v" data-cfg="company.salesEmail" data-copy></span></li>
-        <li><span class="k">Support</span><span class="v" data-cfg="company.supportEmail" data-copy></span></li>
-        <li><span class="k">Phone</span><span class="v" data-cfg="company.phone" data-copy></span></li>
-        <li><span class="k">Address</span><span class="v" data-cfg="company.address"></span></li>
+        <li><span class="k">Email us</span><span class="v" data-cfg="company.email" data-mailto data-copy></span><span class="muted contact-note">Demos, sales, support or anything else. One inbox, read by the team.</span></li>
+        <li data-hide-empty="company.phone"><span class="k">Phone</span><span class="v" data-cfg="company.phone" data-copy></span></li>
         <li><span class="k">City</span><span class="v" data-cfg="company.city"></span></li>
       </ul>
 
@@ -1420,7 +1423,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
     <h2>Who processes it</h2>
     <p>Our website host and form service. [LIST_PROCESSORS]</p>
     <h2>Your rights</h2>
-    <p>You can ask to see, correct or delete your data by writing to <span data-cfg="company.email"></span>.</p>
+    <p>You can ask to see, correct or delete your data by writing to <span data-cfg="company.email" data-mailto></span>.</p>
     <h2>Product data</h2>
     <p>Data inside ShotTrack, Profitery and other Urumi products is covered by the agreement with each customer, not by this website policy.</p>
   </div></div>
@@ -1441,7 +1444,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
     <h2>Governing law</h2>
     <p>[GOVERNING_LAW]</p>
     <h2>Contact</h2>
-    <p><span data-cfg="company.email"></span></p>
+    <p><span data-cfg="company.email" data-mailto></span></p>
   </div></div>
 </section>
 
@@ -1494,13 +1497,15 @@ window.URUMI_CONFIG = {
     tagline: "Precise software for creative studios, growing businesses and their teams.",
     domain: "urumilabs.com",
     city: "Bangalore, India",
-    address: "[COMPANY_ADDRESS]",
-    phone: "[PHONE_NUMBER]",
-    email: "[COMPANY_EMAIL]",
-    supportEmail: "[SUPPORT_EMAIL]",
-    salesEmail: "[SALES_EMAIL]",
-    supportHours: "[SUPPORT_HOURS]",           // e.g. "Mon–Fri, 10:00–19:00 IST"
-    supportResponse: "[SUPPORT_RESPONSE_TIME]", // e.g. "within one working day"
+    // One address for everything: demos, sales, support, privacy requests.
+    // Leave a value "" to hide that line on the site.
+    address: "",
+    phone: "",
+    email: "shottrack@urumilabs.com",
+    supportEmail: "shottrack@urumilabs.com",
+    salesEmail: "shottrack@urumilabs.com",
+    supportHours: "",           // e.g. "Mon–Fri, 10:00–19:00 IST"
+    supportResponse: "",        // e.g. "within one working day"
     privacyUrl: "#privacy",
     termsUrl: "#terms",
     // Leave a URL as "" to hide that icon.
@@ -1851,11 +1856,14 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   function statusPill(s, label) { return '<span class="status status--' + s + '">' + esc(label || STATUS_LABEL[s] || s) + "</span>"; }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  // rows and cards for details that aren't set yet stay out of sight
+  $all("[data-hide-empty]").forEach(function (el) { var v = get(el.getAttribute("data-hide-empty")); if (v === undefined || v === "") el.hidden = true; });
   // ---------- config text ----------
   $all("[data-cfg]").forEach(function (el) {
     var v = get(el.getAttribute("data-cfg"));
     if (v === undefined || v === "") { el.hidden = true; return; }
     el.innerHTML = val(v);
+    if (el.hasAttribute("data-mailto") && !isPh(v) && /@/.test(v)) el.innerHTML = '<a href="mailto:' + esc(v) + '">' + esc(v) + "</a>";
     if (el.hasAttribute("data-copy") && !isPh(v)) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "copy-btn"; b.textContent = "Copy";
