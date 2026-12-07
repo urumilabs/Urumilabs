@@ -6,7 +6,7 @@
 <title>Urumi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Urumi builds focused software for VFX studios and growing businesses: ShotTrack and Profitery.">
-<meta name="theme-color" content="#0A0F15">
+<meta name="theme-color" content="#0A0A0C">
 <link rel="canonical" href="https://urumilabs.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Urumi">
@@ -975,6 +975,105 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
 .btn--primary:hover { background: #26262B; color: #FFFFFF; }
 :is(.nav, header, .hero, .page-head, .band--forge, .plan-demo, .band--dark, .band--deep, .band--ink, .story-card, .product-card--feature, .tile--ink, .mega, .site-footer, footer) .btn--primary { background: var(--blade-hi); color: var(--forge); box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 10px 30px -14px rgba(0,0,0,0.6); }
 :is(.nav, header, .hero, .page-head, .band--forge, .plan-demo, .band--dark, .band--deep, .band--ink, .story-card, .product-card--feature, .tile--ink, .mega, .site-footer, footer) .btn--primary:hover { background: #FFFFFF; color: var(--forge); }
+
+/* ==== Temper accents with meaning ====
+   Each product owns one temper colour: ShotTrack = steel blue, Profitery = straw/bronze.
+   The full temper gradient marks "forged" moments: blade lines, key numbers, progress. */
+:root { --tone: #8A8F96; --tone-hi: #C9CDD2; --tone-ink: #3A3D42; --tone-grad: linear-gradient(95deg, #C9CDD2, #8A8F96); }
+[href="#shottrack"], .dir-card:has(a[href="#shottrack"]), .showcase:has(a[href="#shottrack"]), section[data-page="shottrack"],
+.dir-family[data-fam="vfx"], section[data-page="signin"] .support-card:nth-child(1) {
+  --tone: #4A63D8; --tone-hi: #9FB6FF; --tone-ink: #3A52C8; --tone-grad: linear-gradient(95deg, #9FB6FF 0%, #4A63D8 100%); }
+[href="#profitery"], .dir-card:has(a[href="#profitery"]), .showcase:has(a[href="#profitery"]), section[data-page="profitery"],
+.dir-family[data-fam="business"], section[data-page="signin"] .support-card:nth-child(2) {
+  --tone: #D9944A; --tone-hi: #F1D18A; --tone-ink: #A0601C; --tone-grad: linear-gradient(95deg, #F1D18A 0%, #D9944A 100%); }
+:root[data-theme="dark"] * { --tone-ink: var(--tone-hi); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) * { --tone-ink: var(--tone-hi); } }
+
+/* Product cards (home rail, products directory, sign-in): a tempered top edge in the product colour */
+.rail-card[href="#shottrack"], .rail-card[href="#profitery"], .dir-card:has(a[href^="#shottrack"]), .dir-card:has(a[href^="#profitery"]),
+section[data-page="signin"] .support-card:nth-child(-n+2) { position: relative; overflow: hidden; }
+.rail-card[href="#shottrack"]::before, .rail-card[href="#profitery"]::before, .dir-card:has(a[href="#shottrack"])::before, .dir-card:has(a[href="#profitery"])::before,
+section[data-page="signin"] .support-card:nth-child(-n+2)::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tone-grad); }
+.rail-card[href="#shottrack"]:hover, .rail-card[href="#profitery"]:hover, .dir-card:has(a[href="#shottrack"]):hover, .dir-card:has(a[href="#profitery"]):hover {
+  box-shadow: 0 1px 0 rgba(10,10,12,0.04), 0 40px 70px -34px color-mix(in srgb, var(--tone) 55%, transparent); }
+.dir-card { transition: box-shadow .35s ease, transform .35s ease; }
+.dir-card:has(a[href="#shottrack"]):hover, .dir-card:has(a[href="#profitery"]):hover { transform: translateY(-3px); }
+.dir-family .fam-icon { color: var(--tone-hi); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 45%, transparent); }
+.dir-family .dir-side h2 { background-image: var(--tone-grad); background-size: 48px 3px; background-repeat: no-repeat; background-position: 0 100%; padding-bottom: 12px; }
+
+/* Home showcases: eyebrow, ticks and screen glow in the product colour */
+.showcase .eyebrow { color: var(--tone-ink); }
+.showcase .eyebrow::before { content: ""; display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: var(--tone-grad); vertical-align: middle; margin: -2px 10px 0 0; }
+.showcase .ticks li::before { border-color: var(--tone); }
+.showcase-shot { box-shadow: 0 50px 100px -50px color-mix(in srgb, var(--tone) 60%, transparent), 0 0 0 1px rgba(10,10,12,0.06); }
+.showcase-shot:hover { box-shadow: 0 60px 110px -46px color-mix(in srgb, var(--tone) 75%, transparent), 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent); }
+
+/* Product pages: their colour carries through the hero, numbers, labels and features */
+section[data-page="shottrack"] .page-head, section[data-page="profitery"] .page-head {
+  background: radial-gradient(45% 75% at 85% 105%, color-mix(in srgb, var(--tone) 26%, transparent), transparent 65%), var(--forge); }
+section[data-page="shottrack"] .page-head .eyebrow, section[data-page="profitery"] .page-head .eyebrow { color: var(--tone-hi); }
+section[data-page="shottrack"] .eyebrow, section[data-page="profitery"] .eyebrow { color: var(--tone-ink); }
+section[data-page="shottrack"] :is(.band--dark, .band--deep, .band--forge, .band--ink) .eyebrow,
+section[data-page="profitery"] :is(.band--dark, .band--deep, .band--forge, .band--ink) .eyebrow { color: var(--tone-hi); }
+section[data-page] .live-shot .frame { box-shadow: 0 40px 100px -34px color-mix(in srgb, var(--tone) 55%, transparent), 0 0 0 1px rgba(205,208,213,0.16); }
+section[data-page="shottrack"] .fact b, section[data-page="profitery"] .fact b { background: var(--tone-grad); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+.feature-group h3::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--tone-grad); margin-right: 10px; vertical-align: middle; }
+.role h4::before { content: ""; display: block; width: 22px; height: 3px; border-radius: 2px; background: var(--tone-grad); margin-bottom: 12px; }
+
+/* Smart plan: bars glow in the temper colour of their complexity, like steel heating up */
+.cx--s { color: #F1D18A; border-color: rgba(241,209,138,0.45); }
+.cx--m { color: #E6A866; border-color: rgba(230,168,102,0.45); }
+.cx--c { color: #D08BBE; border-color: rgba(208,139,190,0.45); }
+.cx--h { color: #9FB6FF; border-color: rgba(159,182,255,0.5); }
+.plan-row:has(.cx--s) .lane i { background: linear-gradient(180deg, #F7E3AE, #EAC77D); color: #2A1E06; }
+.plan-row:has(.cx--m) .lane i { background: linear-gradient(180deg, #EDB47A, #D9944A); color: #2A1606; }
+.plan-row:has(.cx--c) .lane i { background: linear-gradient(180deg, #B677A6, #9B4F86); color: #FFF4FB; }
+.plan-row:has(.cx--h) .lane i { background: linear-gradient(180deg, #7089F2, #4A63D8); color: #FFFFFF; }
+.forge-steps li::before { background: linear-gradient(#141417, #141417) padding-box, var(--temper) border-box; border: 1.5px solid transparent; color: #F3F4F5; box-shadow: none; }
+
+/* Forged moments: blade lines under every page head, above the footer, and page progress */
+.page-head { position: relative; }
+.page-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--temper); opacity: 0.9; pointer-events: none; }
+section[data-page="shottrack"] .page-head::after, section[data-page="profitery"] .page-head::after { height: 3px; background: var(--tone-grad); opacity: 1; }
+.site-footer { position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--temper); opacity: 0.7; }
+.scroll-progress i { background: var(--temper) !important; }
+.nav-sweep { background: var(--temper) !important; }
+.principles div::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--temper); margin-bottom: 6px; }
+.principles div:nth-child(1)::before { background: linear-gradient(90deg, #F1D18A, #D9944A); }
+.principles div:nth-child(2)::before { background: linear-gradient(90deg, #D9944A, #9B4F86); }
+.principles div:nth-child(3)::before { background: linear-gradient(90deg, #9B4F86, #4A63D8); }
+.principles div:nth-child(4)::before { background: linear-gradient(90deg, #4A63D8, #9FB6FF); }
+.text-link { text-decoration-color: transparent; transition: text-decoration-color .25s; }
+.text-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: #D9944A; }
+
+/* Products page filter: each family chip lights up in its colour */
+.dir-bar .chip[data-filter="vfx"][aria-pressed="true"] { background: #4A63D8; border-color: #4A63D8; color: #FFFFFF; }
+.dir-bar .chip[data-filter="business"][aria-pressed="true"] { background: #D9944A; border-color: #D9944A; color: #1E1204; }
+
+/* Mega menu: product colour on hover */
+.nav .mega-item[href="#shottrack"]:hover, .nav .mega-item[href="#profitery"]:hover { border-color: color-mix(in srgb, var(--tone) 60%, transparent); background: color-mix(in srgb, var(--tone) 10%, transparent); }
+
+/* ==== Dark mode fixes ==== */
+:root[data-theme="dark"] .btn--primary { background: var(--blade-hi); color: var(--forge); }
+:root[data-theme="dark"] .btn--primary:hover { background: #FFFFFF; color: var(--forge); }
+:root[data-theme="dark"] .dir-bar { background: color-mix(in srgb, #111114 85%, transparent); box-shadow: inset 0 0 0 1px #232328; }
+:root[data-theme="dark"] .dir-bar .chip { background: #18181C; color: #E8EAED; border-color: #2A2A30; }
+:root[data-theme="dark"] .dir-bar .chip:hover { border-color: #C9CDD2; color: #FFFFFF; }
+:root[data-theme="dark"] .dir-bar .chip[data-filter="all"][aria-pressed="true"] { background: #F3F4F5; color: #0A0A0C; border-color: #F3F4F5; }
+:root[data-theme="dark"] .ticks li::before { border-color: var(--tone-hi); }
+:root[data-theme="dark"] .rail-card .chip-status--early, :root[data-theme="dark"] .card .chip-status--early { color: #F1D18A; background: rgba(241,209,138,0.12); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn--primary { background: var(--blade-hi); color: var(--forge); }
+  :root:not([data-theme="light"]) .btn--primary:hover { background: #FFFFFF; color: var(--forge); }
+  :root:not([data-theme="light"]) .dir-bar { background: color-mix(in srgb, #111114 85%, transparent); box-shadow: inset 0 0 0 1px #232328; }
+  :root:not([data-theme="light"]) .dir-bar .chip { background: #18181C; color: #E8EAED; border-color: #2A2A30; }
+  :root:not([data-theme="light"]) .dir-bar .chip:hover { border-color: #C9CDD2; color: #FFFFFF; }
+  :root:not([data-theme="light"]) .dir-bar .chip[data-filter="all"][aria-pressed="true"] { background: #F3F4F5; color: #0A0A0C; border-color: #F3F4F5; }
+  :root:not([data-theme="light"]) .ticks li::before { border-color: var(--tone-hi); }
+  :root:not([data-theme="light"]) .rail-card .chip-status--early { color: #F1D18A; background: rgba(241,209,138,0.12); }
+}
 
 </style>
 <script type="application/ld+json">
