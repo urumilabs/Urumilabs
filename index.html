@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Urumi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Urumi builds focused software for creative studios, growing businesses and their teams: ShotTrack, Profitery and People &amp; HR tools.">
+<meta name="description" content="Urumi builds focused software for VFX studios and growing businesses: ShotTrack and Profitery.">
 <meta name="theme-color" content="#0A0F15">
 <link rel="canonical" href="https://urumilabs.com/">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 /* Layout: editorial grid, max 1180px, alternating light and midnight bands lit by forge fire.
    Motifs: the coiled urumi blade, forge sparks, and frame-range labels (1001–1096). */
 :root {
-  --midnight: #101820;
+  --midnight: #0A0A0C;
   --deep: #172C43;
   --white: #FFFFFF;
   --mist: #F3F5F7;
@@ -33,7 +33,7 @@
 
   --bg: var(--white);
   --bg-soft: var(--mist);
-  --fg: #101820;
+  --fg: #0A0A0C;
   --fg-muted: #4D5B6B;
   --line: #DDE3EA;
   --card: #FFFFFF;
@@ -175,8 +175,8 @@ p { margin: 0; }
   transition: transform .15s ease, background .2s, border-color .2s, color .2s;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn--primary { background: var(--fire); color: var(--fire-ink); box-shadow: 0 0 0 1px rgba(150,175,255,0.35), 0 8px 28px -10px rgba(76,111,255,0.7); }
-.btn--primary:hover { box-shadow: 0 0 0 1px rgba(170,190,255,0.6), 0 10px 36px -8px rgba(76,111,255,0.9); filter: brightness(1.06); }
+.btn--primary { background: var(--fire); color: var(--fire-ink); box-shadow: 0 0 0 1px rgba(205,208,213,0.35), 0 8px 28px -10px rgba(110,64,100,0.7); }
+.btn--primary:hover { box-shadow: 0 0 0 1px rgba(205,208,213,0.6), 0 10px 36px -8px rgba(110,64,100,0.9); filter: brightness(1.06); }
 .btn--ghost { border-color: var(--line); color: var(--fg); background: transparent; }
 .band--dark .btn--ghost, .band--deep .btn--ghost, .site-header .btn--ghost { border-color: var(--band-line); color: var(--band-fg); }
 .btn--ghost:hover { border-color: var(--accent); }
@@ -206,7 +206,7 @@ p { margin: 0; }
 .hero .wrap { position: relative; }
 .hero-grid { display: grid; gap: 28px; max-width: 860px; }
 .hero h1 { font-size: var(--step-5); font-weight: 800; letter-spacing: -0.035em; }
-.hero h1 em, .forge-title em { font-style: normal; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px rgba(110,140,255,0.35)); }
+.hero h1 em, .forge-title em { font-style: normal; background: var(--fire); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px rgba(205,208,213,0.35)); }
 .hero .lede { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--band-muted); max-width: 58ch; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 18px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--band-muted); letter-spacing: 0.04em; }
 .hero-meta span b { color: var(--band-fg); font-weight: 500; }
@@ -231,7 +231,7 @@ p { margin: 0; }
 .product-card--feature { background: var(--band-bg); color: var(--band-fg); border-color: var(--band-line); }
 .product-card--feature .muted { color: var(--band-muted); }
 .product-card--feature .status--pilot, .product-card--feature .status--available { color: #6FDCA0; }
-.product-card--feature { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 100% 100%, rgba(76,111,255,0.22), transparent 55%), var(--band-bg); }
+.product-card--feature { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 100% 100%, rgba(110,64,100,0.22), transparent 55%), var(--band-bg); }
 .product-card--ghost { border-style: dashed; background: transparent; }
 .product-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; }
 .product-cat { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -397,27 +397,27 @@ main > section[data-page].active { display: block; }
 }
 
 /* ================= FORGE ================= */
-.hero { background: radial-gradient(70% 90% at 82% 105%, rgba(76,111,255,0.30), transparent 60%), radial-gradient(40% 50% at 80% 90%, rgba(233,194,126,0.18), transparent 70%), linear-gradient(180deg, #080D13 0%, var(--band-bg-2) 100%); }
+.hero { background: radial-gradient(70% 90% at 82% 105%, rgba(110,64,100,0.30), transparent 60%), radial-gradient(40% 50% at 80% 90%, rgba(233,194,126,0.18), transparent 70%), linear-gradient(180deg, #0A0A0C 0%, var(--band-bg-2) 100%); }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8,13,19,0.82) 0%, rgba(8,13,19,0.45) 45%, transparent 70%); }
 .hero .wrap { z-index: 1; }
 .hero canvas { opacity: 1; }
 @media (max-width: 760px) { .hero::after { background: linear-gradient(180deg, rgba(8,13,19,0.55), rgba(8,13,19,0.85)); } }
 
 .band--forge { position: relative; overflow: hidden; color: var(--band-fg);
-  background: radial-gradient(60% 80% at 75% 110%, rgba(76,111,255,0.28), transparent 60%), radial-gradient(50% 60% at 10% -10%, rgba(120,150,255,0.10), transparent 60%), #0A0F15; }
+  background: radial-gradient(60% 80% at 75% 110%, rgba(110,64,100,0.28), transparent 60%), radial-gradient(50% 60% at 10% -10%, rgba(205,208,213,0.10), transparent 60%), #0A0A0C; }
 .band--forge .muted { color: var(--band-muted); }
 .band--forge .wrap { position: relative; z-index: 1; }
 canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.page-head { position: relative; overflow: hidden; background: radial-gradient(55% 90% at 90% 110%, rgba(76,111,255,0.24), transparent 60%), linear-gradient(180deg, #080D13 0%, var(--band-bg-2) 100%); color: var(--band-fg); }
+.page-head { position: relative; overflow: hidden; background: radial-gradient(55% 90% at 90% 110%, rgba(110,64,100,0.24), transparent 60%), linear-gradient(180deg, #0A0A0C 0%, var(--band-bg-2) 100%); color: var(--band-fg); }
 .page-head .wrap { position: relative; z-index: 1; }
 .forge-title { font-size: var(--step-4); }
 .forge-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 16px; }
 .forge-steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 4px 14px; }
-.forge-steps li::before { content: counter(s); grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 0.85rem var(--font-mono); color: var(--fire-ink); background: var(--fire); box-shadow: 0 0 18px rgba(110,140,255,0.55); }
+.forge-steps li::before { content: counter(s); grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 0.85rem var(--font-mono); color: var(--fire-ink); background: var(--fire); box-shadow: 0 0 18px rgba(205,208,213,0.55); }
 .forge-steps b { font-family: var(--font-display); font-size: 1.05rem; }
 .forge-steps span { color: var(--band-muted); font-size: 0.95rem; }
 
-.plan-demo { position: relative; border-radius: 14px; padding: 18px; background: linear-gradient(180deg, rgba(23,44,67,0.65), rgba(10,16,22,0.9)); border: 1px solid rgba(130,155,255,0.22); box-shadow: 0 30px 80px -30px rgba(76,111,255,0.45), inset 0 1px 0 rgba(255,255,255,0.04); }
+.plan-demo { position: relative; border-radius: 14px; padding: 18px; background: linear-gradient(180deg, rgba(22,22,26,0.65), rgba(10,16,22,0.9)); border: 1px solid rgba(205,208,213,0.22); box-shadow: 0 30px 80px -30px rgba(110,64,100,0.45), inset 0 1px 0 rgba(255,255,255,0.04); }
 .plan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .plan-label { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--band-muted); text-transform: uppercase; }
 .plan-rows { display: grid; gap: 8px; }
@@ -429,7 +429,7 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 .cx--c { color: #FFA468; border-color: rgba(255,164,104,0.4); }
 .cx--h { color: #FF7A6B; border-color: rgba(255,122,107,0.45); }
 .lane { position: relative; height: 24px; border-radius: 5px; background: repeating-linear-gradient(90deg, rgba(174,184,196,0.07) 0 1px, transparent 1px 10%); min-width: 0; }
-.lane i { position: absolute; top: 2px; bottom: 2px; left: calc(var(--s) * 1%); width: calc(var(--w) * 1%); max-width: calc(100% - var(--s) * 1%); border-radius: 4px; background: var(--fire); color: var(--fire-ink); font-style: normal; font-size: 0.66rem; font-weight: 500; display: flex; align-items: center; padding-left: 7px; white-space: nowrap; overflow: hidden; box-shadow: 0 0 14px rgba(110,140,255,0.45); transform-origin: left center; }
+.lane i { position: absolute; top: 2px; bottom: 2px; left: calc(var(--s) * 1%); width: calc(var(--w) * 1%); max-width: calc(100% - var(--s) * 1%); border-radius: 4px; background: var(--fire); color: var(--fire-ink); font-style: normal; font-size: 0.66rem; font-weight: 500; display: flex; align-items: center; padding-left: 7px; white-space: nowrap; overflow: hidden; box-shadow: 0 0 14px rgba(205,208,213,0.45); transform-origin: left center; }
 .plan-demo.run .lane i { animation: forge-bar .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d) * 110ms + 150ms); }
 .plan-demo.run .cx { animation: forge-fade .4s ease both; animation-delay: calc(var(--d) * 110ms); }
 @keyframes forge-bar { 0% { transform: scaleX(0); filter: brightness(2.2); } 70% { filter: brightness(1.4); } 100% { transform: scaleX(1); filter: none; } }
@@ -441,7 +441,7 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 .band--dark { position: relative; }
 @media (prefers-reduced-motion: reduce) { .plan-demo.run .lane i, .plan-demo.run .cx { animation: none; } }
 
-.product-card--feature .btn--ghost { color: var(--band-fg); border-color: rgba(140,165,255,0.4); }
+.product-card--feature .btn--ghost { color: var(--band-fg); border-color: rgba(205,208,213,0.4); }
 .product-card--feature .btn--ghost:hover { border-color: var(--band-accent); }
 
 /* ================= FAMILIES & NAVIGATION ================= */
@@ -453,7 +453,7 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 /* Mega-menu: a full-width panel docked under the header */
 .nav-item { display: flex; }
 .nav-products { display: inline-flex; align-items: center; gap: 6px; }
-.mega { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 70; background: #0D141D; border-top: 1px solid var(--band-line); border-bottom: 1px solid rgba(140,165,255,0.18); box-shadow: 0 40px 80px -30px rgba(0,0,0,0.85); }
+.mega { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 70; background: #0D141D; border-top: 1px solid var(--band-line); border-bottom: 1px solid rgba(205,208,213,0.18); box-shadow: 0 40px 80px -30px rgba(0,0,0,0.85); }
 .mega-grid { display: flex; flex-wrap: wrap; gap: 32px; padding-block: 32px 0; }
 .mega-cols { flex: 3 1 680px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .mega-col { display: grid; gap: 12px; align-content: start; }
@@ -462,17 +462,17 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 .mega-head b { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--band-fg); }
 .mega-head small { display: block; color: var(--band-muted); font-size: 0.82rem; line-height: 1.35; }
 .nav .mega-item { display: grid; gap: 4px; padding: 14px; border-radius: 10px; border: 1px solid rgba(174,184,196,0.16); color: var(--band-fg); text-decoration: none; transition: border-color .2s, background .2s; }
-.nav .mega-item:hover, .nav .mega-item:focus-visible { background: rgba(110,140,255,0.08); border-color: rgba(140,165,255,0.4); }
+.nav .mega-item:hover, .nav .mega-item:focus-visible { background: rgba(205,208,213,0.08); border-color: rgba(205,208,213,0.4); }
 .nav .mega-item--soon { border-style: dashed; }
 .mega-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .nav .mega-item > span:last-child { color: var(--band-muted); font-size: 0.84rem; line-height: 1.4; }
 .chip-status { font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
 .chip-status--available { color: #6FDCA0; background: rgba(111,220,160,0.12); }
-.chip-status--early { color: #A9BCFF; background: rgba(140,165,255,0.12); }
-.chip-status--development { color: #A9BCFF; background: rgba(140,165,255,0.12); }
+.chip-status--early { color: #A9BCFF; background: rgba(205,208,213,0.12); }
+.chip-status--development { color: #A9BCFF; background: rgba(205,208,213,0.12); }
 .chip-status--coming { color: var(--band-muted); background: rgba(174,184,196,0.12); }
 .nav .mega-feature { flex: 1 1 260px; min-width: 0; display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: 14px; text-decoration: none; color: var(--band-fg);
-  border: 1px solid rgba(130,155,255,0.28); background: radial-gradient(100% 90% at 100% 100%, rgba(76,111,255,0.3), transparent 60%), #111A24; }
+  border: 1px solid rgba(205,208,213,0.28); background: radial-gradient(100% 90% at 100% 100%, rgba(110,64,100,0.3), transparent 60%), #111114; }
 .mega-feature b { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.25; }
 .mega-bars { display: grid; gap: 6px; }
 .mega-bars i { display: block; height: 8px; border-radius: 4px; background: var(--fire); }
@@ -492,7 +492,7 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 .family-head { display: flex; gap: 14px; align-items: center; }
 .family-head .k, .dir-side .k { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--fg-muted); }
 .family-head h3 { font-size: var(--step-2); }
-.fam-icon { width: 44px; height: 44px; border-radius: 10px; flex: none; display: grid; place-items: center; background: #101820; color: #7E9BFF; box-shadow: inset 0 0 0 1px rgba(110,140,255,0.25); }
+.fam-icon { width: 44px; height: 44px; border-radius: 10px; flex: none; display: grid; place-items: center; background: #0A0A0C; color: #7E9BFF; box-shadow: inset 0 0 0 1px rgba(205,208,213,0.25); }
 .fam-product { display: grid; gap: 4px; padding: 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-soft); text-decoration: none; color: var(--fg); transition: border-color .2s, transform .15s; }
 .fam-product:hover { border-color: var(--accent); transform: translateY(-1px); }
 .fam-product span:last-child { color: var(--fg-muted); font-size: 0.93rem; }
@@ -504,8 +504,8 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 
 /* Home: spotlights */
 .spotlights { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
-.spot { border-radius: 16px; border: 1px solid rgba(130,155,255,0.22); padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 16px; min-width: 0;
-  background: radial-gradient(90% 80% at 100% 100%, rgba(76,111,255,0.18), transparent 60%), #111A24; }
+.spot { border-radius: 16px; border: 1px solid rgba(205,208,213,0.22); padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 16px; min-width: 0;
+  background: radial-gradient(90% 80% at 100% 100%, rgba(110,64,100,0.18), transparent 60%), #111114; }
 .spot .product-cat { color: var(--band-muted); }
 .spot-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .spot h3 { font-size: var(--step-3); }
@@ -514,7 +514,7 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 /* Quick links */
 .quick { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .quick a { display: grid; gap: 4px; padding: 20px 22px; border-radius: 12px; border: 1px solid var(--band-line); background: rgba(255,255,255,0.02); text-decoration: none; color: var(--band-fg); transition: border-color .2s, background .2s; }
-.quick a:hover { border-color: rgba(140,165,255,0.5); background: rgba(110,140,255,0.06); }
+.quick a:hover { border-color: rgba(205,208,213,0.5); background: rgba(205,208,213,0.06); }
 .quick span { color: var(--band-muted); font-size: 0.92rem; }
 
 /* Products directory */
@@ -557,7 +557,7 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
   --accent: #3550D8; --accent-ink: #FFFFFF; --focus: #4C6FFF;
   --fire: linear-gradient(120deg, #6F8BFF 0%, #A9BCFF 48%, #E9C27E 100%);
   --fire-ink: #07090D;
-  --band-bg: #07090D; --band-bg-2: #0E1724; --band-accent: #A9BCFF;
+  --band-bg: #07090D; --band-bg-2: #121216; --band-accent: #A9BCFF;
   --info: #3550D8; --warn: #9A6A12;
   --radius: 20px;
 }
@@ -584,8 +584,8 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 /* buttons */
 .btn { border-radius: 999px; padding: 13px 22px; }
 .btn--lg { padding: 16px 28px; font-size: 1rem; }
-.btn--primary { background: var(--fire); color: var(--fire-ink); box-shadow: 0 12px 34px -14px rgba(76,111,255,0.8); }
-.btn--primary:hover { filter: brightness(1.06); box-shadow: 0 16px 40px -12px rgba(76,111,255,0.9); }
+.btn--primary { background: var(--fire); color: var(--fire-ink); box-shadow: 0 12px 34px -14px rgba(110,64,100,0.8); }
+.btn--primary:hover { filter: brightness(1.06); box-shadow: 0 16px 40px -12px rgba(110,64,100,0.9); }
 .btn--glass { background: rgba(255,255,255,0.07); color: #F2F5F8; border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(8px); }
 .btn--glass:hover { background: rgba(255,255,255,0.12); }
 .band--paper .btn--glass, .story-card .btn--glass { }
@@ -603,7 +603,7 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 .muted-strong { color: var(--fg-muted); }
 
 /* hero */
-.hero--v3 { background: radial-gradient(42% 55% at 76% 80%, rgba(76,111,255,0.30), transparent 70%), radial-gradient(22% 22% at 72% 96%, rgba(255,140,60,0.20), transparent 70%), radial-gradient(30% 35% at 10% 0%, rgba(233,194,126,0.08), transparent 70%), var(--ink);
+.hero--v3 { background: radial-gradient(42% 55% at 76% 80%, rgba(110,64,100,0.30), transparent 70%), radial-gradient(22% 22% at 72% 96%, rgba(255,140,60,0.20), transparent 70%), radial-gradient(30% 35% at 10% 0%, rgba(233,194,126,0.08), transparent 70%), var(--ink);
   color: #F2F5F8; padding-block: clamp(56px, 8vw, 110px) clamp(150px, 16vw, 210px); cursor: crosshair; }
 .hero--v3::after { display: none; }
 .hero-grid-bg { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 64px 64px;
@@ -655,7 +655,7 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
 
 /* sections */
 .band--paper { background: var(--bg-soft); }
-.band--ink { background: radial-gradient(50% 60% at 90% 0%, rgba(76,111,255,0.22), transparent 60%), var(--ink); color: #F2F5F8; }
+.band--ink { background: radial-gradient(50% 60% at 90% 0%, rgba(110,64,100,0.22), transparent 60%), var(--ink); color: #F2F5F8; }
 .band--ink .muted { color: #AEB8C4; }
 .band--ink .eyebrow { color: #A9BCFF; }
 .band--flush { padding-top: 0; }
@@ -669,12 +669,12 @@ canvas.sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
 .tile--wide { grid-column: span 7; }
 .tile--wide + .tile { grid-column: span 5; }
-.tile::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(140,165,255,0.18), transparent 60%); }
+.tile::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(205,208,213,0.18), transparent 60%); }
 .tile:hover::before { opacity: 1; }
 .tile h3 { font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; }
 .tile-kicker { font-size: 0.85rem; color: var(--fg-muted); }
 .tile-cta { margin-top: auto; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
-.tile--ink { background: radial-gradient(70% 80% at 100% 100%, rgba(76,111,255,0.38), transparent 60%), var(--ink); color: #F2F5F8; }
+.tile--ink { background: radial-gradient(70% 80% at 100% 100%, rgba(110,64,100,0.38), transparent 60%), var(--ink); color: #F2F5F8; }
 .tile--ink .tile-kicker { color: #AEB8C4; }
 .tile--paper { background: var(--card); box-shadow: 0 30px 60px -44px rgba(11,15,20,0.45); }
 .tile--temper { background: linear-gradient(135deg, #5B7CFF 0%, #8FA8FF 55%, #E9C27E 120%); color: var(--ink); justify-content: space-between; }
@@ -707,11 +707,11 @@ html.js .tile:not(.in) .mini-bars i { transform: scaleY(0.2); }
 .sb-head { display: flex; justify-content: space-between; gap: 12px; color: #AEB8C4; padding-bottom: 6px; flex-wrap: wrap; }
 .sb-status { color: #6FDCA0; }
 .sb-row { display: grid; grid-template-columns: 44px 64px 1fr; gap: 10px; align-items: center; color: #F2F5F8; }
-.sb-row em { font-style: normal; font-size: 0.66rem; text-align: center; padding: 3px 0; border-radius: 999px; border: 1px solid rgba(169,188,255,0.35); color: #C9D6FF; }
+.sb-row em { font-style: normal; font-size: 0.66rem; text-align: center; padding: 3px 0; border-radius: 999px; border: 1px solid rgba(225,228,232,0.35); color: #C9D6FF; }
 .sb-row b { position: relative; height: 26px; border-radius: 999px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 10%); min-width: 0; }
 .sb-row b i { position: absolute; top: 3px; bottom: 3px; left: calc(var(--l) * 1%); width: calc(var(--w) * 1%); border-radius: 999px; background: var(--fire); color: var(--ink); font-style: normal; font-size: 0.66rem; font-weight: 600;
   display: flex; align-items: center; padding-left: 10px; white-space: nowrap; overflow: hidden; transform-origin: left;
-  transform: scaleX(clamp(0, calc((var(--p, 0) * 10 - var(--d)) / 2.2), 1)); box-shadow: 0 0 18px rgba(110,140,255,0.45); }
+  transform: scaleX(clamp(0, calc((var(--p, 0) * 10 - var(--d)) / 2.2), 1)); box-shadow: 0 0 18px rgba(205,208,213,0.45); }
 @media (max-width: 480px) { .sb-row { grid-template-columns: 38px 56px 1fr; gap: 6px; } }
 
 /* principles */
@@ -722,7 +722,7 @@ html.js .tile:not(.in) .mini-bars i { transform: scaleY(0.2); }
 .principles span { color: var(--fg-muted); }
 
 /* story card */
-.story-card { border-radius: 32px; overflow: hidden; color: #F2F5F8; background: radial-gradient(60% 90% at 0% 100%, rgba(76,111,255,0.35), transparent 60%), radial-gradient(30% 40% at 100% 0%, rgba(233,194,126,0.14), transparent 70%), var(--ink);
+.story-card { border-radius: 32px; overflow: hidden; color: #F2F5F8; background: radial-gradient(60% 90% at 0% 100%, rgba(110,64,100,0.35), transparent 60%), radial-gradient(30% 40% at 100% 0%, rgba(233,194,126,0.14), transparent 70%), var(--ink);
   padding: clamp(32px, 6vw, 72px); display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
 .story-art { width: 260px; max-width: 100%; flex: none; }
 .story-path { stroke-dasharray: 900; stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s cubic-bezier(.2,.8,.2,1); }
@@ -748,7 +748,7 @@ html.js .rail-card[data-reveal] { transition: transform .9s cubic-bezier(.2,.8,.
 .family, .dir-card, .product-card, .support-card, .role, .spot, form.card-form, .plan-demo { border-radius: 24px; }
 .pillars, .feature-list, .upcoming { border-radius: 24px; }
 .chip { border-radius: 999px; }
-.page-head { background: radial-gradient(45% 80% at 85% 100%, rgba(76,111,255,0.28), transparent 60%), radial-gradient(20% 30% at 80% 100%, rgba(255,140,60,0.12), transparent 70%), var(--ink); }
+.page-head { background: radial-gradient(45% 80% at 85% 100%, rgba(110,64,100,0.28), transparent 60%), radial-gradient(20% 30% at 80% 100%, rgba(255,140,60,0.12), transparent 70%), var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track, .strike-dot { animation: none; }
@@ -821,19 +821,19 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
 .live-shot { perspective: 1400px; }
 .live-shot .frame { --rx: 2deg; --ry: -4deg; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
   transition: transform .5s cubic-bezier(.2,.7,.2,1); animation: shotFloat 7s ease-in-out infinite;
-  box-shadow: 0 40px 90px -30px rgba(40,60,160,0.55), 0 0 0 1px rgba(140,165,255,0.18); position: relative; }
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,0.55), 0 0 0 1px rgba(205,208,213,0.18); position: relative; }
 .live-shot .frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(40% 50% at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,0.10), transparent 70%); }
 @keyframes shotFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 .live-shot .frame-body { position: relative; overflow: hidden; }
 .live-shot .scan { position: absolute; top: 0; bottom: 0; left: -30%; width: 26%; pointer-events: none; mix-blend-mode: screen; z-index: 3; opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(76,111,255,0.10) 40%, rgba(169,188,255,0.28) 78%, rgba(255,226,170,0.9) 79.5%, rgba(233,194,126,0.25) 81%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(110,64,100,0.10) 40%, rgba(225,228,232,0.28) 78%, rgba(255,226,170,0.9) 79.5%, rgba(233,194,126,0.25) 81%, transparent);
   }
 .live-shot .scan.go { animation: scanGo 1.2s cubic-bezier(.65,0,.35,1) both; }
 @keyframes scanGo { 0% { left: -24%; opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
 .live-badge { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 10px; padding: 9px 14px 9px 12px; border-radius: 999px;
   font-size: 12.5px; color: #E8EDFF; background: rgba(10,14,22,0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(169,188,255,0.28); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6); z-index: 4; white-space: nowrap; max-width: calc(100% - 28px); overflow: hidden; }
+  border: 1px solid rgba(225,228,232,0.28); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6); z-index: 4; white-space: nowrap; max-width: calc(100% - 28px); overflow: hidden; }
 .live-badge i { width: 8px; height: 8px; border-radius: 50%; background: #6FDCA0; box-shadow: 0 0 0 0 rgba(111,220,160,0.6); animation: ping 1.6s infinite; flex: none; }
 .live-badge b { font-weight: 600; color: #fff; }
 .live-badge span { color: #AEB8D0; overflow: hidden; text-overflow: ellipsis; }
@@ -851,10 +851,130 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .live-shot .frame, .live-shot .scan, .live-badge, .ls-slide.wipe { animation: none; } .live-shot .scan { display: none; } .live-badge { opacity: 1; } }
 
 .contact-list .contact-note { display: block; flex-basis: 100%; font-size: 0.9rem; margin-top: 6px; }
-.contact-list .v a, .support-card .v a { color: inherit; text-decoration: underline; text-decoration-color: rgba(140,165,255,0.5); text-underline-offset: 3px; }
+.contact-list .v a, .support-card .v a { color: inherit; text-decoration: underline; text-decoration-color: rgba(205,208,213,0.5); text-underline-offset: 3px; }
 .contact-list { align-self: start; align-content: start; }
 .contact-list li { align-content: start; }
 .contact-list .contact-note { margin-top: 2px; }
+
+/* ===== v4 refinement: product showcases, calmer home ===== */
+.display-3 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-4); line-height: 1.04; letter-spacing: -0.035em; margin: 0; }
+.lede--dark { color: var(--fg-muted); max-width: 52ch; margin-top: 18px; font-size: var(--step-1); }
+.showcase { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(28px, 4vw, 48px) 0; }
+.showcase + .showcase { border-top: 1px solid var(--line); }
+.showcase--flip .showcase-copy { order: 2; }
+.showcase-copy { display: grid; gap: 18px; align-content: center; }
+.showcase-copy .muted { font-size: var(--step-1); line-height: 1.6; margin: 0; }
+.showcase-copy .btn-row { margin-top: 6px; }
+.showcase-shot { display: block; border-radius: 18px; overflow: hidden; background: #0B0F15; aspect-ratio: 16 / 10;
+  box-shadow: 0 50px 90px -50px rgba(10,10,12,0.55), 0 0 0 1px rgba(16,24,32,0.08); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
+.showcase-shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; user-select: none; -webkit-user-drag: none; }
+.showcase-shot:hover { transform: translateY(-6px); box-shadow: 0 60px 100px -50px rgba(10,10,12,0.6), 0 0 0 1px rgba(110,64,100,0.25); }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ticks li { position: relative; padding-left: 26px; line-height: 1.5; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 14px; height: 8px; border-left: 2px solid #4C6FFF; border-bottom: 2px solid #4C6FFF; transform: rotate(-45deg); }
+.next-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: clamp(24px, 4vw, 40px); padding: 22px 26px; border-radius: 16px;
+  border: 1px dashed rgba(16,24,32,0.18); color: var(--fg); text-decoration: none; transition: border-color .2s, background .2s; }
+.next-strip:hover { border-color: #4C6FFF; background: rgba(110,64,100,0.04); }
+.next-strip .eyebrow { margin: 0; }
+.next-strip > span:nth-child(2) { flex: 1 1 280px; color: var(--fg-muted); }
+.story-card { display: block; }
+.story-card .story-copy { max-width: 760px; }
+@media (max-width: 860px) {
+  .showcase { grid-template-columns: 1fr; }
+  .showcase--flip .showcase-copy { order: 0; }
+  .showcase-shot { order: -1; }
+}
+.roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .roles { grid-template-columns: 1fr; } }
+.showcase--flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); }
+@media (max-width: 860px) { .showcase--flip { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .rail { gap: 10px; }
+  .rail-card { padding: 16px 18px; gap: 6px; border-radius: 18px; }
+  .rail-card h3, .rail-card strong { font-size: 1.2rem; }
+  .hero--v3 .hero-copy { padding-top: 18px; }
+}
+@media (max-width: 600px) {
+  .rail-name b { font-size: 1.3rem; }
+  .rail-card { padding: 14px 16px !important; gap: 4px !important; }
+  .rail-arrow { width: 26px; height: 26px; }
+}
+
+/* ==== Palette: Temper (restrained) ====
+   Black, silver and white everywhere. The temper colours of steel (straw, bronze,
+   plum, blue) appear only on one headline word and the thin blade line under the hero. */
+:root {
+  --forge: #0A0A0C; --forge-2: #121216; --blade: #C9CDD2; --blade-hi: #F3F4F5;
+  --temper: linear-gradient(95deg, #F1D18A 0%, #D9944A 28%, #9B4F86 58%, #4A63D8 82%, #9FB6FF 100%);
+  --ink: #0A0A0C; --ink-2: #121216; --steel: #C9CDD2;
+  --midnight: #0A0A0C; --deep: #121216;
+  --accent: #0A0A0C; --accent-ink: #FFFFFF; --focus: #8A8F96; --info: #3A3D42;
+  --fire: linear-gradient(180deg, #F7F8F9 0%, #D9DCE0 100%); --fire-ink: #0A0A0C;
+  --band-accent: #C9CDD2; --band-bg: #0A0A0C; --band-bg-2: #121216;
+  --silver: #A6ABB2; --band-muted: #A6ABB2;
+  --fg: #0A0A0C; --fg-muted: #555A61; --line: #E3E4E6; --bg-soft: #F4F4F5;
+  --plum-glow: rgba(155,79,134,0.14);
+}
+:root[data-theme="dark"] { --accent: #E8EAED; --accent-ink: #0A0A0C; --bg: #0A0A0C; --bg-soft: #111114; --card: #141417; --line: #232328; --fg: #F3F4F5; --fg-muted: #A6ABB2; --info: #C9CDD2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #E8EAED; --accent-ink: #0A0A0C; --bg: #0A0A0C; --bg-soft: #111114; --card: #141417; --line: #232328; --fg: #F3F4F5; --fg-muted: #A6ABB2; --info: #C9CDD2; } }
+
+/* Dark surfaces: forge black with one faint plum ember instead of blue glows */
+.hero, .hero--v3 { background: radial-gradient(40% 55% at 84% 100%, var(--plum-glow), transparent 70%), var(--forge); }
+.page-head { background: radial-gradient(40% 80% at 90% 110%, var(--plum-glow), transparent 65%), var(--forge); }
+.band--ink, .tile--ink, .product-card--feature, .story-card { background: radial-gradient(50% 70% at 100% 100%, rgba(155,79,134,0.10), transparent 65%), var(--forge); }
+.band--dark { background: var(--forge); }
+.band--deep { background: var(--forge-2); }
+.plan-demo { border-color: rgba(201,205,210,0.16); box-shadow: 0 30px 80px -30px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.04); background: linear-gradient(180deg, #16161A, #0C0C0E); }
+.mega, .mega-feature { border-color: rgba(201,205,210,0.16) !important; background: #111114 !important; }
+.fam-icon { background: var(--forge); color: var(--blade); box-shadow: inset 0 0 0 1px rgba(201,205,210,0.22); }
+
+/* The two temper moments */
+.temper-text, .hero h1 em { background: var(--temper); -webkit-background-clip: text; background-clip: text; color: transparent; filter: none; }
+.hero--v3::after { display: block; content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: auto; height: 3px; background: var(--temper); }
+.forge-title em { background: none; color: var(--blade); -webkit-text-fill-color: currentColor; filter: none; }
+
+/* Buttons: solid silver-white on dark, black on light */
+.btn--primary { background: var(--blade-hi); color: var(--forge); box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 10px 30px -14px rgba(0,0,0,0.6); filter: none; }
+.btn--primary:hover { background: #FFFFFF; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 14px 36px -12px rgba(0,0,0,0.7); filter: none; }
+.band--light .btn--primary, .section:not(.band--dark):not(.band--ink) .cta-light .btn--primary { background: var(--forge); color: #fff; }
+
+/* Silver text accents on dark (replace periwinkle) */
+.band--dark .eyebrow, .band--deep .eyebrow, .band--forge .eyebrow, .page-head .eyebrow, .band--ink .eyebrow,
+.band--dark .text-link, .band--deep .text-link, .mega-feature-link, .nav .mega-foot a,
+.band--dark .status--early, .band--deep .status--early, .page-head .status--early, .mega .status--early { color: var(--blade); }
+.chip-status--early, .chip-status--development, .mega .chip-status--early, :root[data-theme="dark"] .rail .chip-status--early { color: #E7D3A8; background: rgba(241,209,138,0.10); }
+@media (min-width: 761px) { .nav-item:hover .nav-products, .nav-item:focus-within .nav-products { color: #fff; box-shadow: inset 0 -2px 0 var(--blade); } }
+.chip:hover { border-color: var(--blade); }
+.chip[aria-pressed="true"] { background: var(--blade-hi); border-color: var(--blade-hi); color: var(--forge); }
+.dir-bar .chip:hover { border-color: var(--forge); color: var(--forge); }
+
+/* Bars and progress: brushed silver */
+.lane i, .sb-row b i, .mini-gantt i, .mini-bars i:last-child, .mega-bars i, .scroll-progress i, .pill-new { background: linear-gradient(180deg, #F3F4F5, #BFC4CA); color: var(--forge); box-shadow: none; }
+.forge-steps li::before { background: var(--blade-hi); color: var(--forge); box-shadow: 0 0 0 1px rgba(255,255,255,0.2); }
+.tile--temper { background: linear-gradient(135deg, #2A2A30, #0A0A0C); color: #F3F4F5; }
+.strike-dot { background: var(--blade); }
+
+/* Light-surface details */
+.rail-card:hover { box-shadow: 0 1px 0 rgba(10,10,12,0.04), 0 40px 70px -30px rgba(10,10,12,0.35); }
+.ticks li::before { border-color: var(--forge); }
+.next-strip:hover { border-color: var(--forge); background: rgba(10,10,12,0.03); }
+.showcase-shot:hover { box-shadow: 0 60px 100px -50px rgba(10,10,12,0.55), 0 0 0 1px rgba(10,10,12,0.12); }
+.shot-open:focus-visible, .show-dots button:focus-visible { outline-color: var(--focus); }
+.show-bar b { background: var(--forge); }
+.show-dots button[aria-current]::before { background: var(--forge); }
+
+/* Live screen window: silver scan beam with a single straw edge */
+.scan { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06) 40%, rgba(232,234,237,0.28) 78%, rgba(255,246,220,0.95) 79.5%, rgba(241,209,138,0.22) 81%, transparent) !important; }
+.live-badge em { color: #F1D18A; }
+.nav-sweep { background: linear-gradient(90deg, transparent, var(--blade) 40%, #fff) !important; }
+.story-card .eyebrow { color: var(--blade); }
+.rail-card .chip-status--early, .card .chip-status--early, .showcase .chip-status--early { color: #7A5A14; background: rgba(241,209,138,0.28); }
+/* Primary button: black on light surfaces, silver-white on dark ones */
+.btn--primary { background: var(--forge); color: #FFFFFF; box-shadow: 0 10px 26px -14px rgba(10,10,12,0.55); }
+.btn--primary:hover { background: #26262B; color: #FFFFFF; }
+:is(.nav, header, .hero, .page-head, .band--forge, .plan-demo, .band--dark, .band--deep, .band--ink, .story-card, .product-card--feature, .tile--ink, .mega, .site-footer, footer) .btn--primary { background: var(--blade-hi); color: var(--forge); box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 10px 30px -14px rgba(0,0,0,0.6); }
+:is(.nav, header, .hero, .page-head, .band--forge, .plan-demo, .band--dark, .band--deep, .band--ink, .story-card, .product-card--feature, .tile--ink, .mega, .site-footer, footer) .btn--primary:hover { background: #FFFFFF; color: var(--forge); }
 
 </style>
 <script type="application/ld+json">
@@ -869,7 +989,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="#home" aria-label="Urumi home">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="uf1" x1="4" y1="26" x2="26" y2="6"><stop offset="0" stop-color="#4C6FFF"/><stop offset=".55" stop-color="#9DB3FF"/><stop offset="1" stop-color="#F2DDB0"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#101820"/><path d="M6 23c3-9 15-14 19-8 3 5-4 9-8 6-3-2-1-6 3-5" stroke="url(#uf1)" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="16" r="1.4" fill="#F2DDB0"/></svg>
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="uf1" x1="4" y1="26" x2="26" y2="6"><stop offset="0" stop-color="#8A8F96"/><stop offset=".55" stop-color="#E6E8EB"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#0A0A0C"/><path d="M6 23c3-9 15-14 19-8 3 5-4 9-8 6-3-2-1-6 3-5" stroke="url(#uf1)" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="16" r="1.4" fill="#F1D18A"/></svg>
       <span>URUMI</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -880,7 +1000,6 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
       </div>
       <a href="#about">Company</a>
       <a href="#support">Support</a>
-      <a href="#contact">Contact</a>
       <a class="btn btn--ghost btn--sm" href="#signin">Sign in</a>
       <a class="btn btn--primary btn--sm" href="#contact" data-enquiry="General">Talk to us</a>
     </nav>
@@ -890,7 +1009,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
 <main id="main" tabindex="-1">
 
 <!-- ================= HOME ================= -->
-<section data-page="home" data-title="Urumi" data-desc="Urumi builds focused software for creative studios, growing businesses and their teams: ShotTrack for VFX production, Profitery for business operations, and People & HR tools to come.">
+<section data-page="home" data-title="Urumi" data-desc="Urumi builds focused software for VFX studios and growing businesses: ShotTrack for VFX production and Profitery for business operations.">
 
   <!-- Hero -->
   <div class="hero hero--v3">
@@ -899,12 +1018,11 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
     <div class="wrap">
       <div class="hero-copy" data-parallax="0.18">
         <a class="pill-link" href="#profitery"><span class="pill-new">New</span>Profitery is in early access <span aria-hidden="true">→</span></a>
-        <h1 class="mega-title">One forge.<br><span class="temper-text">Every kind of work.</span></h1>
-        <p class="lede">Urumi makes focused software for creative studios, growing businesses and the teams inside them.</p>
+        <h1 class="mega-title">One forge.<br>Every kind of <span class="temper-text">work.</span></h1>
+        <p class="lede">Focused software for VFX studios and growing businesses. Each product does one job well, and runs on real numbers.</p>
         <div class="btn-row">
           <a class="btn btn--primary btn--lg" href="#products">Explore products</a>
-          <a class="btn btn--glass btn--lg" href="#about">Our story</a>
-          <button class="strike-btn" id="strike" type="button" aria-label="Make the fighter strike"><span class="strike-dot" aria-hidden="true"></span>Strike</button>
+          <a class="btn btn--glass btn--lg" href="#about">About Urumi</a>
         </div>
       </div>
     </div>
@@ -915,82 +1033,61 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
     <div class="rail" data-render="rail"></div>
   </div>
 
-  <!-- Moving family ticker -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Creative &amp; VFX</span><i>✦</i><span>Business operations</span><i>✦</i><span>People &amp; HR</span><i>✦</i><span>One forge</span><i>✦</i>
-      <span>Creative &amp; VFX</span><i>✦</i><span>Business operations</span><i>✦</i><span>People &amp; HR</span><i>✦</i><span>One forge</span><i>✦</i>
-    </div>
-  </div>
-
-  <!-- Bento -->
+  <!-- Products, shown with their real screens -->
   <div class="band band--paper">
     <div class="wrap">
       <div class="split-head" data-reveal>
-        <h2 class="display-2">Built to do one job properly.</h2>
-        <p class="muted">Each product belongs to one family and is designed with the people who use it every day.</p>
+        <h2 class="display-2">Two products. Each built for one kind of work.</h2>
+        <p class="muted">Each one is built with the people who use it every day, and grouped by the kind of work it serves.</p>
       </div>
-      <div class="bento">
-        <a class="tile tile--ink tile--wide" href="#shottrack" data-tilt data-reveal>
-          <span class="tile-kicker">ShotTrack · Creative &amp; VFX</span>
-          <h3>One click.<br>The whole show, scheduled.</h3>
-          <span class="mini-gantt" aria-hidden="true">
-            <i style="--l:0;--w:26"></i><i style="--l:10;--w:40"></i><i style="--l:18;--w:60"></i><i style="--l:30;--w:66"></i>
-          </span>
-          <span class="tile-cta">Explore ShotTrack <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="tile tile--paper" href="#profitery" data-tilt data-reveal>
-          <span class="tile-kicker">Profitery · Business operations</span>
-          <h3>Know what every order earns.</h3>
-          <span class="mini-dash" aria-hidden="true">
-            <span class="mini-kpis"><b>Sales</b><b>Margin</b></span>
-            <span class="mini-bars"><i style="--h:40"></i><i style="--h:58"></i><i style="--h:50"></i><i style="--h:72"></i><i style="--h:100"></i></span>
-          </span>
-          <span class="tile-cta">Explore Profitery <span aria-hidden="true">→</span></span>
-        </a>
-        <div class="tile tile--temper" data-tilt data-reveal>
-          <span class="tile-kicker">ShotTrack · Smart plan</span>
-          <span class="tile-stat"><b>1 click</b><span>to schedule a show and assign every artist</span></span>
-        </div>
-        <div class="tile tile--paper" data-tilt data-reveal>
-          <span class="tile-kicker">Profitery · Setup</span>
-          <span class="tile-stat tile-stat--sm"><b>Two steps</b><span>One Windows installer, then a login for each staff member</span></span>
-        </div>
-        <a class="tile tile--ghost" href="#people" data-tilt data-reveal>
-          <span class="tile-kicker">People &amp; HR</span>
-          <span class="tile-stat tile-stat--sm"><b>Coming next</b><span class="tile-cta">Join the early list <span aria-hidden="true">→</span></span></span>
-        </a>
-      </div>
-    </div>
-  </div>
 
-  <!-- Smart plan, filled by scrolling -->
-  <div class="band band--ink scrolly" data-scrolly>
-    <div class="wrap scrolly-grid">
-      <div class="scrolly-copy" data-reveal>
-        <span class="eyebrow">Smart plan in ShotTrack</span>
-        <h2 class="display-2">Scroll, and watch a show plan itself.</h2>
-        <p class="muted">Smart plan reads each shot's complexity and your bids, then schedules every department and assigns the freest artists. Change anything afterwards.</p>
-        <a class="btn btn--glass" href="#shottrack">See how it works</a>
-      </div>
-      <div class="scrolly-board" role="img" aria-label="Illustration: eight shots being scheduled and assigned">
-        <div class="sb-head"><span>SQ040 · 8 shots</span><span class="sb-status">Planning…</span></div>
-        <div class="sb-row" style="--d:0;--l:0;--w:28"><span>0010</span><em>Simple</em><b><i>Roto · 2d</i></b></div>
-        <div class="sb-row" style="--d:1;--l:6;--w:42"><span>0020</span><em>Medium</em><b><i>Comp · 4d</i></b></div>
-        <div class="sb-row" style="--d:2;--l:12;--w:64"><span>0030</span><em>Complex</em><b><i>FX · 7d</i></b></div>
-        <div class="sb-row" style="--d:3;--l:4;--w:36"><span>0040</span><em>Medium</em><b><i>Lighting · 3d</i></b></div>
-        <div class="sb-row" style="--d:4;--l:18;--w:80"><span>0050</span><em>Hero</em><b><i>Anim · 9d</i></b></div>
-        <div class="sb-row" style="--d:5;--l:10;--w:30"><span>0060</span><em>Simple</em><b><i>Paint · 2d</i></b></div>
-        <div class="sb-row" style="--d:6;--l:22;--w:50"><span>0070</span><em>Complex</em><b><i>CFX · 5d</i></b></div>
-        <div class="sb-row" style="--d:7;--l:30;--w:44"><span>0080</span><em>Medium</em><b><i>Comp · 4d</i></b></div>
-      </div>
+      <article class="showcase" data-reveal>
+        <div class="showcase-copy">
+          <span class="eyebrow">ShotTrack · Creative &amp; VFX</span>
+          <h3 class="display-3">Plan the whole show in one click.</h3>
+          <p class="muted">Production tracking for VFX and animation studios. Smart plan schedules every department and assigns artists by shot complexity, then you adjust anything you like.</p>
+          <ul class="ticks">
+            <li>Schedule, dailies, assets and show cost in one browser workspace</li>
+            <li>A first page made for each role, from artist to studio owner</li>
+            <li>Imports from Excel, ShotGrid, ftrack and Kitsu</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--ink" data-link="shottrack.trial" href="#">Start free trial</a>
+            <a class="btn btn--outline" href="#shottrack">Explore ShotTrack</a>
+          </div>
+        </div>
+        <a class="showcase-shot" href="#shottrack" tabindex="-1" aria-hidden="true">
+          <img src="st-schedule.webp" alt="" loading="lazy" draggable="false">
+        </a>
+      </article>
+
+      <article class="showcase showcase--flip" data-reveal>
+        <div class="showcase-copy">
+          <span class="eyebrow">Profitery · Business operations</span>
+          <h3 class="display-3">Know what every order earns.</h3>
+          <p class="muted">Business management for B2B companies that buy, sell and run more than one site. Built first with a produce trading company.</p>
+          <ul class="ticks">
+            <li>Margin by product, site and buyer, after wastage and commission</li>
+            <li>Sales with GST and e-invoice, purchases and expenses</li>
+            <li>A login for every staff member, data synced to the cloud</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--ink" href="#contact" data-enquiry="Profitery early access">Request early access</a>
+            <a class="btn btn--outline" href="#profitery">Explore Profitery</a>
+          </div>
+        </div>
+        <a class="showcase-shot" href="#profitery" tabindex="-1" aria-hidden="true">
+          <img src="pf-pulse.webp" alt="" loading="lazy" draggable="false">
+        </a>
+      </article>
+
     </div>
   </div>
 
   <!-- Principles -->
   <div class="band band--paper">
     <div class="wrap">
-      <h2 class="display-2 principles-title" data-reveal>Calm screens. Real numbers. <span class="muted-strong">One home for each job.</span></h2>
+      <h2 class="display-2 principles-title" data-reveal>How we build. <span class="muted-strong">The same rules for every product.</span></h2>
       <div class="principles">
         <div data-reveal><b>Built from the inside</b><span>Every product starts from the people who will use it every day.</span></div>
         <div data-reveal><b>No dead numbers</b><span>Click any figure to see the records behind it.</span></div>
@@ -1003,12 +1100,11 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
   <div class="band band--paper band--flush">
     <div class="wrap">
       <div class="story-card" data-reveal>
-        <svg class="story-art" viewBox="0 0 260 200" fill="none" aria-hidden="true"><defs><linearGradient id="storyG" x1="0" y1="200" x2="260" y2="0"><stop offset="0" stop-color="#4C6FFF"/><stop offset="0.55" stop-color="#F2F5F8"/><stop offset="1" stop-color="#E9C27E"/></linearGradient></defs><path class="story-path" d="M30 170c30-110 190-150 200-60 7 70-100 90-118 40-14-40 36-70 72-44" stroke="url(#storyG)" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="170" r="8" fill="#E9C27E"/></svg>
         <div class="story-copy">
           <span class="eyebrow">Our story</span>
           <p class="story-quote">The urumi bends like a ribbon and still holds its edge. We hold our software to the same standard.</p>
           <p class="muted">Urumi began inside film production with ShotTrack, and now builds for businesses and their teams too.</p>
-          <a class="btn btn--glass" href="#about">Read our story</a>
+          <a class="btn btn--glass" href="#about">About Urumi</a>
         </div>
       </div>
     </div>
@@ -1017,23 +1113,18 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
   <!-- Quick links + CTA -->
   <div class="band band--paper">
     <div class="wrap">
-      <h2 class="display-1" data-reveal>Find the tool for <span class="temper-text temper-text--light">your kind of work.</span></h2>
+      <h2 class="display-1" data-reveal>See it on your own work.</h2>
+      <p class="lede lede--dark" data-reveal>Tell us about your studio or business and we'll show you the product with your own data.</p>
       <div class="btn-row" style="margin-top:28px" data-reveal>
-        <a class="btn btn--ink btn--lg" href="#products">Explore products</a>
-        <a class="btn btn--outline btn--lg" href="#contact" data-enquiry="General">Talk to us</a>
-      </div>
-      <div class="quick quick--light" data-reveal>
-        <a href="#signin"><strong>Sign in to your app</strong><span>ShotTrack or Profitery</span></a>
-        <a href="#profitery"><strong>Download Profitery</strong><span>Windows installer</span></a>
-        <a href="#support"><strong>Get support</strong><span>Help for every product</span></a>
-        <a href="#contact" data-enquiry="General"><strong>Talk to us</strong><span>Demos, pricing, partnerships</span></a>
+        <a class="btn btn--ink btn--lg" href="#contact" data-enquiry="General">Talk to us</a>
+        <a class="btn btn--outline btn--lg" href="#products">All products</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ================= PRODUCTS ================= -->
-<section data-page="products" data-title="Products · Urumi" data-desc="Every Urumi product by family: Creative & VFX, Business operations, and People & HR.">
+<section data-page="products" data-title="Products · Urumi" data-desc="Every Urumi product by family: Creative & VFX and Business operations.">
   <div class="band--deep page-head page-head--compact">
     <div class="wrap">
       <span class="eyebrow">Products</span>
@@ -1058,8 +1149,8 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
         <h1>Plan the show. Not the spreadsheet.</h1>
         <p class="lede">One click builds your complete schedule and assigns artists to every shot by its complexity. Then change whatever you like. Shots, assets, dailies, people and show cost live in the same browser-based workspace.</p>
         <div class="btn-row" style="margin-top:28px">
-          <a class="btn btn--primary" data-link="shottrack.demo" href="#contact" data-enquiry="ShotTrack demo">Book a demo</a>
-          <a class="btn btn--ghost" href="#contact" data-enquiry="ShotTrack demo">Start a studio trial</a>
+          <a class="btn btn--primary" data-link="shottrack.trial" href="#">Start free trial</a>
+          <a class="btn btn--ghost" data-link="shottrack.demo" href="#contact" data-enquiry="ShotTrack demo">Book a demo</a>
           <a class="btn btn--ghost" data-link="shottrack.app" href="#">Open ShotTrack</a>
           <a class="btn btn--ghost" data-link="shottrack.download" href="#">Download</a>
         </div>
@@ -1139,22 +1230,12 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
     </div>
   </div>
 
-  <div class="band band--dark">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Coming next</span>
-        <h2>Coming next</h2>
-        <p class="muted">Being built now for pipeline teams.</p>
-      </div>
-      <div class="upcoming" data-render="upcoming"></div>
-    </div>
-  </div>
-
   <div class="band band--deep">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Hosting and data</span>
         <h2>Hosted in the cloud. Private by design.</h2>
+        <p class="muted">An API with webhooks for pipeline tools is in development.</p>
       </div>
       <div data-render="trust"></div>
     </div>
@@ -1167,21 +1248,21 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
         <p class="muted">Send us a shot list or a ShotGrid, ftrack or Kitsu export, and we'll show you Smart plan on it.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn--primary" href="#contact" data-enquiry="ShotTrack demo">Book a demo</a>
-        <a class="btn btn--ghost" href="#contact" data-enquiry="ShotTrack demo">Start a studio trial</a>
+        <a class="btn btn--primary" data-link="shottrack.trial" href="#">Start free trial</a>
+        <a class="btn btn--ghost" href="#contact" data-enquiry="ShotTrack demo">Book a demo</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ================= PROFITERY ================= -->
-<section data-page="profitery" data-title="Profitery · Urumi" data-desc="Profitery is business management for B2B companies: orders, purchases, pricing and margin, multiple sites, yearly performance and GST, with logins for every staff member.">
+<section data-page="profitery" data-title="Profitery · Urumi" data-desc="Profitery is business management for B2B companies: sales, purchases, expenses and GST, with the real margin on every order, product, site and buyer.">
   <div class="band--deep page-head">
     <div class="wrap split split--even" style="align-items:center">
       <div>
         <span class="eyebrow">Profitery <span class="tc">· Business operations · by Urumi</span></span>
         <h1>Know what every order earns.</h1>
-        <p class="lede">Business management for B2B companies. Orders, purchase sources, pricing and cost, multiple sites, yearly performance and GST in one place, with a login for every staff member.</p>
+        <p class="lede">Business management for B2B companies that buy, sell and run more than one site. Sales, purchases, expenses and GST in one place, with the real margin on every order and a login for every staff member.</p>
         <div class="btn-row" style="margin-top:28px">
           <a class="btn btn--primary" href="#contact" data-enquiry="Profitery early access">Request early access</a>
           <a class="btn btn--ghost" data-link="profitery.download" href="#">Download for Windows</a>
@@ -1198,7 +1279,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Features</span>
-        <h2>Sell, buy, report, and run the team.</h2>
+        <h2>Sell, buy, know your numbers, run the team.</h2>
         <p class="muted">Built first with a produce trading company, for any B2B business that buys, sells and runs more than one site.</p>
       </div>
       <div class="feature-groups" data-render="features" data-product="profitery"></div>
@@ -1230,17 +1311,6 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
   </div>
 </section>
 
-<!-- ================= PEOPLE & HR ================= -->
-<section data-page="people" data-title="People &amp; HR · Urumi" data-desc="Urumi's People & HR tools are coming soon. Join the early list.">
-  <div class="band--deep page-head">
-    <div class="wrap">
-      <span class="eyebrow">People &amp; HR <span class="tc">· Coming soon</span></span>
-      <h1>HR tools for growing teams.</h1>
-      <p class="lede">People, attendance, leave and pay, built with the same care as our other products. Join the list to hear first and help shape it.</p>
-      <div class="btn-row" style="margin-top:28px"><a class="btn btn--primary" href="#contact" data-enquiry="People &amp; HR early access">Join the early list</a><a class="btn btn--ghost" href="#products">See available products</a></div>
-    </div>
-  </div>
-</section>
 
 <!-- ================= SIGN IN ================= -->
 <section data-page="signin" data-title="Sign in · Urumi" data-desc="Sign in to your Urumi product: ShotTrack in the browser, Profitery on Windows.">
@@ -1253,53 +1323,20 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
   </div>
   <div class="band band--soft">
     <div class="wrap support-cards">
-      <div class="support-card"><span class="product-cat muted">Creative &amp; VFX</span><h3>ShotTrack</h3><p class="muted">Runs in your browser. Use the address your studio gave you.</p><p><a class="btn btn--primary btn--sm" data-link="shottrack.app" href="#">Open ShotTrack</a></p></div>
+      <div class="support-card"><span class="product-cat muted">Creative &amp; VFX</span><h3>ShotTrack</h3><p class="muted">Runs in your browser. Open your studio's own address, such as <strong>yourstudio.app.urumilabs.com</strong>, and sign in there.</p><p><a class="text-link" data-link="shottrack.trial" href="#">New studio? Start a free trial →</a></p></div>
       <div class="support-card"><span class="product-cat muted">Business operations</span><h3>Profitery</h3><p class="muted">Open the Profitery app on your Windows computer and sign in there.</p><p><a class="btn btn--ghost btn--sm" data-link="profitery.download" href="#">Download for Windows</a></p></div>
       <div class="support-card"><span class="product-cat muted">Need help?</span><h3>Can't sign in</h3><p class="muted">Ask your admin to reset your login, or contact support.</p><p><a class="text-link" href="#contact" data-enquiry="Support">Contact support →</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- ================= APPROACH ================= -->
-<section data-page="approach" data-title="Our approach · Urumi" data-desc="How Urumi designs and builds software: from inside production, calm screens, real numbers, honest statuses.">
-  <div class="band--deep page-head">
-    <div class="wrap">
-      <span class="eyebrow">Our approach</span>
-      <h1>Built from inside the work.</h1>
-      <p class="lede">We design from real problems: the late-night schedule rebuild in a VFX studio, the order that quietly lost money, the spreadsheet only one person understands.</p>
-    </div>
-  </div>
-  <div class="band">
-    <div class="wrap split">
-      <div class="section-head" style="margin:0"><span class="eyebrow">Principles</span><h2>What every screen has to pass</h2></div>
-      <ol class="steps">
-        <li><span class="n">01</span><div><h3>Start from the person using it</h3><p class="muted">A producer, a supervisor, a coordinator, a lead and an artist each open a page made for them.</p></div></li>
-        <li><span class="n">02</span><div><h3>Read it in three seconds</h3><p class="muted">Overviews show the answer first and the detail on request. Timeless and clean rather than fashionable.</p></div></li>
-        <li><span class="n">03</span><div><h3>No dead numbers</h3><p class="muted">Every count, total and chip opens the records behind it.</p></div></li>
-        <li><span class="n">04</span><div><h3>Suggest, never take over</h3><p class="muted">ShotTrack proposes plans, complexities and fixes, always with the reason. People decide. Nothing changes status by itself.</p></div></li>
-        <li><span class="n">05</span><div><h3>No pressure between departments</h3><p class="muted">Each department is judged against its own schedule, in neutral words. Downstream teams naturally have more pending.</p></div></li>
-        <li><span class="n">06</span><div><h3>Honest about what's ready</h3><p class="muted">Every feature carries a status. If it's not in the build, we say so.</p></div></li>
-      </ol>
-    </div>
-  </div>
-  <div class="band band--soft">
-    <div class="wrap split">
-      <div class="section-head" style="margin:0"><span class="eyebrow">How we ship</span><h2>Mockup, build, test, release</h2></div>
-      <div class="lead-copy">
-        <p>Anything new on screen is shown as a mockup before it is built. Each build is tested against a full-size studio before release, and data is backed up before every update.</p>
-        <p class="muted">New customers start with setup and data import done with them, and direct access to the people building the product.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= ABOUT ================= -->
-<section data-page="about" data-title="About · Urumi" data-desc="About Urumi, a software company from Bangalore, India, and the story behind the name.">
+<section data-page="about" data-title="About · Urumi" data-desc="About Urumi, a software company from Bangalore, India: the story behind the name, how we build, and company details.">
   <div class="band--deep page-head">
     <div class="wrap">
       <span class="eyebrow">About</span>
       <h1>Named for a blade that bends and doesn't break.</h1>
-      <p class="lede">Urumi is a software company based in Bangalore, India. We build focused products for creative studios, growing businesses and their teams, organised into clear product families.</p>
+      <p class="lede">Urumi is a software company based in Bangalore, India. We build focused products for creative studios and growing businesses, designed from inside the work they serve.</p>
     </div>
   </div>
   <div class="band">
@@ -1308,6 +1345,27 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
       <div class="lead-copy">
         <p>The urumi is a long, flexible sword, worn coiled like a belt. Forging one takes patience and precision: the steel must flex like a ribbon and still hold its edge.</p>
         <p class="muted">Good software has the same job. It has to bend to how each studio or business works and stay dependable when the pressure is on.</p>
+      </div>
+    </div>
+  </div>
+  <div class="band band--soft">
+    <div class="wrap split">
+      <div class="section-head" style="margin:0"><span class="eyebrow">How we build</span><h2>What every screen has to pass</h2></div>
+      <ol class="steps">
+        <li><span class="n">01</span><div><h3>Start from the person using it</h3><p class="muted">A producer, an accountant, a lead and an artist each open a page made for their job.</p></div></li>
+        <li><span class="n">02</span><div><h3>Read it in three seconds</h3><p class="muted">Overviews show the answer first and the detail on request. Clean and timeless rather than fashionable.</p></div></li>
+        <li><span class="n">03</span><div><h3>No dead numbers</h3><p class="muted">Every count and total opens the records behind it.</p></div></li>
+        <li><span class="n">04</span><div><h3>Suggest, never take over</h3><p class="muted">Our products propose plans and fixes, always with the reason. People decide.</p></div></li>
+        <li><span class="n">05</span><div><h3>Honest about what's ready</h3><p class="muted">If something isn't built yet, we say so.</p></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap split">
+      <div class="section-head" style="margin:0"><span class="eyebrow">How we work with you</span><h2>Set up with you, not handed over</h2></div>
+      <div class="lead-copy">
+        <p>New customers start with setup and data import done together, and direct access to the people building the product.</p>
+        <p class="muted">Every release is tested on a full-size set of data first, and your data is backed up before every update.</p>
       </div>
     </div>
   </div>
@@ -1326,9 +1384,8 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
       <ul class="contact-list">
         <li><span class="k">Legal name</span><span class="v" data-cfg="company.legalName"></span></li>
         <li><span class="k">Based in</span><span class="v" data-cfg="company.city"></span></li>
-        <li><span class="k">Creative &amp; VFX</span><span class="v">ShotTrack</span></li>
-        <li><span class="k">Business operations</span><span class="v">Profitery (early access)</span></li>
-        <li><span class="k">People &amp; HR</span><span class="v">Coming soon</span></li>
+        <li><span class="k">Email</span><span class="v" data-cfg="company.email" data-mailto></span></li>
+        <li><span class="k">Products</span><span class="v"><a href="#products">ShotTrack and Profitery</a></span></li>
       </ul>
     </div>
   </div>
@@ -1372,7 +1429,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
     <div class="wrap">
       <span class="eyebrow">Contact</span>
       <h1>Let's talk about your work.</h1>
-      <p class="lede">Book a ShotTrack demo, request Profitery early access, join the People &amp; HR list, or ask us anything. We read every message.</p>
+      <p class="lede">Book a ShotTrack demo, request Profitery early access, or ask us anything. We read every message.</p>
     </div>
   </div>
   <div class="band">
@@ -1393,7 +1450,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
           <div class="field"><label for="f-company">Company or studio <span class="opt" id="company-opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization"><span class="err" id="e-company"></span></div>
           <div class="field"><label for="f-type">Enquiry type</label>
             <select id="f-type" name="type">
-              <option>General</option><option>ShotTrack demo</option><option>Profitery early access</option><option>People &amp; HR early access</option><option>Partnership</option><option>Support</option><option>Other</option>
+              <option>General</option><option>ShotTrack demo</option><option>Profitery early access</option><option>Partnership</option><option>Support</option><option>Other</option>
             </select>
           </div>
         </div>
@@ -1455,14 +1512,14 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
     <div class="footer-grid">
       <div style="display:grid;gap:14px;align-content:start">
         <a class="brand" href="#home" aria-label="Urumi home">
-          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="uf2" x1="4" y1="26" x2="26" y2="6"><stop offset="0" stop-color="#4C6FFF"/><stop offset=".55" stop-color="#9DB3FF"/><stop offset="1" stop-color="#F2DDB0"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#101820"/><path d="M6 23c3-9 15-14 19-8 3 5-4 9-8 6-3-2-1-6 3-5" stroke="url(#uf2)" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="16" r="1.4" fill="#F2DDB0"/></svg>
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="uf2" x1="4" y1="26" x2="26" y2="6"><stop offset="0" stop-color="#8A8F96"/><stop offset=".55" stop-color="#E6E8EB"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#0A0A0C"/><path d="M6 23c3-9 15-14 19-8 3 5-4 9-8 6-3-2-1-6 3-5" stroke="url(#uf2)" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="16" r="1.4" fill="#F1D18A"/></svg>
           <span>URUMI</span>
         </a>
         <p style="color:var(--band-muted);max-width:34ch" data-cfg="company.tagline"></p>
         <div class="socials" data-render="socials"></div>
       </div>
       <div class="footer-families" data-render="footer-families"></div>
-      <div><h4>Company</h4><ul><li><a href="#about">About Urumi</a></li><li><a href="#approach">Our approach</a></li><li><a href="#signin">Sign in</a></li><li><a href="#support">Support</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About Urumi</a></li><li><a href="#signin">Sign in</a></li><li><a href="#support">Support</a></li><li><a href="#contact">Contact</a></li></ul></div>
     </div>
     <div class="footer-base">
       <span>© <span id="year"></span> <span data-cfg="company.legalName"></span></span>
@@ -1493,7 +1550,7 @@ main > section.page-in { animation: pageIn .55s cubic-bezier(.2,.7,.2,1) both; }
 window.URUMI_CONFIG = {
   company: {
     brand: "Urumi",
-    legalName: "[LEGAL_ENTITY_NAME]",
+    legalName: "urumilabs.com",
     tagline: "Precise software for creative studios, growing businesses and their teams.",
     domain: "urumilabs.com",
     city: "Bangalore, India",
@@ -1541,12 +1598,9 @@ window.URUMI_CONFIG = {
   families: [
     { id: "vfx", name: "Creative & VFX", short: "Creative & VFX", icon: "frame",
       summary: "For VFX, animation and post-production studios.", menu: "For VFX and animation studios",
-      more: "More VFX tools in the forge" },
+      more: "" },
     { id: "business", name: "Business operations", short: "Business", icon: "chart",
       summary: "For B2B companies running orders, purchasing and multiple sites.", menu: "For B2B companies",
-      more: "More business tools in the forge" },
-    { id: "people", name: "People & HR", short: "People & HR", icon: "people",
-      summary: "For managing teams: people, attendance, leave and pay.", menu: "For managing teams",
       more: "" }
   ],
 
@@ -1565,7 +1619,8 @@ window.URUMI_CONFIG = {
       page: "#shottrack",
       cta: { label: "Book a demo", enquiry: "ShotTrack demo" },
       links: {
-        app: "[SHOTTRACK_APP_URL]",
+        trial: "https://console.urumilabs.com/signup", // studio sign-up for a free trial
+        app: "",                             // each studio has its own address (<studio>.app.urumilabs.com), so no single link
         demo: "[SHOTTRACK_DEMO_URL]",       // leave as placeholder to use the on-site form
         download: ""                         // "" = no download button
       }
@@ -1576,7 +1631,7 @@ window.URUMI_CONFIG = {
       name: "Profitery",
       status: "early",
       tagline: "Business management for B2B companies",
-      summary: "Know what every order earns. Orders, purchase sources, pricing and cost, multiple sites, yearly performance and GST, with a login for every staff member.",
+      summary: "Know what every order earns. Sales, purchases, expenses and GST in one place, with margin by product, site and buyer.",
       platform: "Windows app, with cloud sync",
       audience: "Owners, managers and staff",
       page: "#profitery",
@@ -1586,33 +1641,20 @@ window.URUMI_CONFIG = {
         demo: "",
         download: "[PROFITERY_DOWNLOAD_URL]" // Windows installer link
       }
-    },
-    {
-      id: "people",
-      family: "people",
-      name: "[HR_PRODUCT_NAME]",
-      status: "coming",
-      tagline: "HR management",
-      summary: "HR management for growing teams. Join the list to hear first and help shape it.",
-      platform: "",
-      audience: "",
-      page: "#people",
-      cta: { label: "Join the early list", enquiry: "People & HR early access" },
-      links: { app: "", demo: "", download: "" }
     }
   ],
 
   // Profitery product page content.
   profitery: {
     features: [
-      { group: "Sell", name: "Orders", status: "early", lead: "Every order, from enquiry to delivery.", body: "Record orders per customer and site, with the price agreed and what it cost you to fulfil." },
-      { group: "Sell", name: "Pricing and margin", status: "early", lead: "See what each order really earns.", body: "Cost and selling price side by side, so the margin on every order and every product is clear." },
-      { group: "Buy", name: "Purchases and sources", status: "early", lead: "Know where your stock comes from.", body: "Record purchases by supplier and source, and compare what each one costs you over time." },
-      { group: "Buy", name: "Multiple sites", status: "early", lead: "Every location in one place.", body: "Run several sites or branches and see each one separately or all together." },
-      { group: "Report", name: "Yearly performance", status: "early", lead: "How the year is really going.", body: "Sales, purchases and margin across the year, by site and by product." },
-      { group: "Report", name: "GST", status: "early", lead: "GST kept alongside every transaction.", body: "Tax recorded as you go, ready for your accountant." },
-      { group: "Team", name: "Staff logins", status: "early", lead: "Everyone enters their own data.", body: "Each staff member has their own login, so entries are shared and you know who added what." },
-      { group: "Team", name: "Simple install", status: "early", lead: "One installer, two steps.", body: "A single Windows installer. Your data is kept on the computer and synced to the cloud." }
+      { group: "Sell", name: "Sales", status: "early", lead: "Lots, commission and GST on one screen.", body: "Record each sale by batch lot, with buyer commission, GST and e-invoice worked out as you go." },
+      { group: "Sell", name: "Margin on every order", status: "early", lead: "See what each order really earns.", body: "Cost and selling price side by side, after wastage and commission, so the margin on every order is clear." },
+      { group: "Buy", name: "Purchases and suppliers", status: "early", lead: "Know where your stock comes from.", body: "Record purchases by supplier and source, and compare what each one costs you over time." },
+      { group: "Buy", name: "Expenses", status: "early", lead: "Costs land where they belong.", body: "Costs that belong to goods reach each product's margin. General running costs are kept apart." },
+      { group: "Know", name: "Pulse", status: "early", lead: "What the week actually left.", body: "Revenue, contribution and operating result for the week, and which products made or lost the money." },
+      { group: "Know", name: "Profitability", status: "early", lead: "By product, site and buyer.", body: "Find the products, sites and buyers that earn, and the ones that quietly cost you." },
+      { group: "Team", name: "My day", status: "early", lead: "Each role sees its own work.", body: "Accountants, buyers and managers open to the tasks waiting on them. Every staff member has their own login." },
+      { group: "Team", name: "Bring your data", status: "early", lead: "From Tally, Zoho, Busy or a spreadsheet.", body: "Match your old system's columns once and import. A Windows app that keeps working offline and syncs to the cloud." }
     ],
     screenshots: [
       { id: "pf-dashboard", src: "pf-pulse.webp", alt: "Profitery Pulse: the week's revenue, contribution and operating result, which products made money and which lost it", caption: "Pulse: what the week actually left, and which products made or lost the money." },
@@ -1623,9 +1665,9 @@ window.URUMI_CONFIG = {
       { id: "pf-import", src: "pf-import.webp", alt: "Profitery import screen matching an old system's columns to Profitery fields", caption: "Bring your data across from Tally, Zoho, Busy or a spreadsheet." }
     ],
     facts: [
-      { value: "1", label: "installer for Windows, set up in two steps" },
-      { value: "Every", label: "staff member gets their own login" },
-      { value: "Local + cloud", label: "works on the computer, syncs online" }
+      { value: "Every order", label: "shows its real margin, after wastage and commission" },
+      { value: "Every site", label: "separately or all together, in one place" },
+      { value: "Offline + cloud", label: "keeps working without internet, syncs when back" }
     ]
   },
 
@@ -1806,9 +1848,9 @@ window.URUMI_CONFIG = {
 
     // Verified facts only. Edit or remove as needed.
     facts: [
-      { value: "1 click", label: "to schedule the whole show and assign every artist" },
-      { value: "500", label: "people in internal load testing" },
-      { value: "0", label: "installs for artists. Open a browser and sign in." }
+      { value: "1 click", label: "schedules the whole show and assigns every artist" },
+      { value: "6 roles", label: "each with its own first page, from artist to studio owner" },
+      { value: "0 installs", label: "artists open a browser and sign in" }
     ]
   }
 };
@@ -1826,7 +1868,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
 (function () {
   "use strict";
   var C = window.URUMI_CONFIG;
-  var PAGES = ["home", "products", "shottrack", "profitery", "people", "signin", "approach", "about", "support", "contact", "privacy", "terms"];
+  var PAGES = ["home", "products", "shottrack", "profitery", "signin", "about", "support", "contact", "privacy", "terms"];
   var STATUS_LABEL = { available: "Available", early: "Early access", pilot: "Pilot", development: "In development", coming: "Coming soon" };
 
   var TRUST = {
@@ -1852,7 +1894,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   }
   function isPh(v) { return typeof v === "string" && /^\[.+\]$/.test(v.trim()); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function val(v) { return isPh(v) ? '<span class="ph" title="Placeholder: set in config">' + esc(v) + "</span>" : esc(v); }
+  function val(v) { return isPh(v) ? '<span class="ph" title="Placeholder: set in assets/js/config.js">' + esc(v) + "</span>" : esc(v); }
   function statusPill(s, label) { return '<span class="status status--' + s + '">' + esc(label || STATUS_LABEL[s] || s) + "</span>"; }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
@@ -1889,7 +1931,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   function wireLinks(root) {
     $all("[data-link]", root).forEach(function (el) {
       var parts = el.getAttribute("data-link").split("."), p = product(parts[0]), url = p && p.links ? p.links[parts[1]] : "";
-      if (parts[1] === "download" && !url) { el.hidden = true; return; }
+      if ((parts[1] === "download" || parts[1] === "app" || parts[1] === "trial") && (!url || isPh(url))) { el.hidden = true; return; }
       if (parts[1] === "demo" && (!url || isPh(url))) return; // keep the on-site form
       if (!url || isPh(url)) {
         el.setAttribute("aria-disabled", "true");
@@ -1897,7 +1939,8 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
         el.addEventListener("click", function (e) { e.preventDefault(); });
         return;
       }
-      el.href = url; el.target = "_blank"; el.rel = "noopener";
+      el.href = url;
+      if (parts[1] !== "trial") { el.target = "_blank"; el.rel = "noopener"; } // sign-up opens in the same tab, like the rest of the journey
       el.removeAttribute("data-enquiry");
     });
   }
@@ -1912,7 +1955,11 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   function famIcon(f) { return '<span class="fam-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (FAMILY_ICONS[f.icon] || "") + "</svg></span>"; }
   function productsOf(fid) { return C.products.filter(function (p) { return p.family === fid; }); }
   function pName(p) { return val(p.name); }
-  function ctaLink(p, cls) { return '<a class="' + cls + '" href="#contact" data-enquiry="' + esc(p.cta.enquiry) + '">' + esc(p.cta.label) + "</a>"; }
+  function ctaLink(p, cls) {
+    var t = p.links && p.links.trial;
+    if (t && !isPh(t)) return '<a class="' + cls + '" href="' + esc(t) + '">Start free trial</a>';
+    return '<a class="' + cls + '" href="#contact" data-enquiry="' + esc(p.cta.enquiry) + '">' + esc(p.cta.label) + "</a>";
+  }
 
   // Products mega-menu in the header
   R.mega = function (el) {
@@ -1989,7 +2036,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       }).join("");
       var more = f.more ? '<article class="dir-card dir-card--soon"><span class="status status--coming">Coming soon</span><h3>' + esc(f.more) + '</h3><p class="muted">Tell us what slows your work down.</p><a class="text-link" href="#contact" data-enquiry="General">Suggest a tool →</a></article>' : "";
       return '<section class="dir-family" data-fam="' + esc(f.id) + '" id="family-' + esc(f.id) + '">' +
-        '<div class="dir-side">' + famIcon(f) + '<span class="k">FAMILY ' + (i + 1) + "</span><h2>" + esc(f.name) + '</h2><p class="muted">' + esc(f.summary) + "</p></div>" +
+        '<div class="dir-side">' + famIcon(f) + "<h2>" + esc(f.name) + '</h2><p class="muted">' + esc(f.summary) + "</p></div>" +
         '<div class="dir-cards">' + cards + more + "</div></section>";
     }).join("");
   };
@@ -2027,7 +2074,8 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     el.innerHTML = Object.keys(groups).map(function (g) {
       return '<div class="feature-group"><h3>' + esc(g) + '</h3><div class="feature-list">' +
         groups[g].map(function (f) {
-          return '<div class="feature"><div class="feature-top"><h4>' + esc(f.name) + "</h4>" + statusPill(f.status) + "</div>" +
+          var own = product(el.getAttribute("data-product") || "shottrack"), badge = own && own.status === f.status ? "" : statusPill(f.status); // only flag what differs from the product
+          return '<div class="feature"><div class="feature-top"><h4>' + esc(f.name) + "</h4>" + badge + "</div>" +
             '<p class="lead">' + esc(f.lead) + '</p><p class="body">' + esc(f.body) + "</p></div>";
         }).join("") + "</div></div>";
     }).join("");
@@ -2162,6 +2210,8 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   // ---------- routing ----------
   var metaDesc = document.querySelector('meta[name="description"]');
   function show(name) {
+    if (name === "approach") name = "about"; // older links
+    if (name === "people") name = "products";
     if (PAGES.indexOf(name) < 0) name = "home";
     $all("main > section[data-page]").forEach(function (s) {
       var on = s.getAttribute("data-page") === name;
@@ -2171,7 +2221,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
         if (metaDesc && s.getAttribute("data-desc")) metaDesc.setAttribute("content", s.getAttribute("data-desc"));
       }
     });
-    var navName = ["shottrack", "profitery", "people"].indexOf(name) >= 0 ? "products" : name;
+    var navName = ["shottrack", "profitery"].indexOf(name) >= 0 ? "products" : name;
     $all(".nav > a[href^='#']:not(.btn), .nav-products").forEach(function (a) {
       if (a.getAttribute("href") === "#" + navName) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -2479,13 +2529,13 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
           var d = Math.hypot(P[i].x - prev[i].x, P[i].y - prev[i].y);
           if (d < 4) continue;
           var al = Math.min(0.22, d / (L * 0.9)) * (0.4 + i / N);
-          ctx.fillStyle = "rgba(190,205,230," + al + ")";
+          ctx.fillStyle = "rgba(205,208,213," + al + ")";
           ctx.beginPath(); ctx.moveTo(prev[i - 1].x, prev[i - 1].y); ctx.lineTo(prev[i].x, prev[i].y); ctx.lineTo(P[i].x, P[i].y); ctx.lineTo(P[i - 1].x, P[i - 1].y); ctx.closePath(); ctx.fill();
         }
       }
       for (var h = 0; h < history.length; h++) {
         var gp = history[h], ga = 0.02 * (h + 1);
-        ctx.strokeStyle = "rgba(200,215,240," + ga * 1.4 + ")"; ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "rgba(212,215,220," + ga * 1.4 + ")"; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(gp[0].x, gp[0].y);
         for (var gi = 1; gi < N; gi++) ctx.lineTo(gp[gi].x, gp[gi].y);
         ctx.stroke();
@@ -2591,7 +2641,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       for (i = n - 1; i >= 0; i--) ctx.lineTo(Rt[i].x, Rt[i].y);
       ctx.closePath(); ctx.fill();
     }
-    function ink(a) { return "rgba(222,230,255," + Math.min(0.9, a) + ")"; }
+    function ink(a) { return "rgba(228,230,233," + Math.min(0.9, a) + ")"; }
     function gold(a) { return "rgba(214,62,54," + Math.min(0.85, a) + ")"; } // the cloth accent: a deep kalari red
     // one confident stroke that overshoots a little, plus a faint construction line
     function sketch(ctx, A, C, B, w, a, key) {
@@ -2599,7 +2649,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       function jit(p, k) { return { x: p.x + (rnd(key * 7 + k) - 0.5) * j, y: p.y + (rnd(key * 7 + k + 3) - 0.5) * j }; }
       var ex = (B.x - A.x) * 0.07, ey = (B.y - A.y) * 0.07;
       brush(ctx, qpts(jit({ x: A.x - ex, y: A.y - ey }, 0), jit(C, 1), jit({ x: B.x + ex, y: B.y + ey }, 2), 14), w, ink(a));
-      brush(ctx, qpts(jit(A, 4), { x: C.x + (rnd(key + 9) - 0.5) * w * 4, y: C.y + (rnd(key + 11) - 0.5) * w * 4 }, jit(B, 6), 10), w * 0.32, "rgba(160,182,255," + a * 0.45 + ")", false);
+      brush(ctx, qpts(jit(A, 4), { x: C.x + (rnd(key + 9) - 0.5) * w * 4, y: C.y + (rnd(key + 11) - 0.5) * w * 4 }, jit(B, 6), 10), w * 0.32, "rgba(200,204,210," + a * 0.45 + ")", false);
     }
     function ik(A, T, l1, l2, pole) {
       var dx = T.x - A.x, dy = T.y - A.y, dz = T.z - A.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6;
@@ -2613,7 +2663,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     // two muscle contours along a limb, each bulging at its own point
     function muscle(ctx, A, B, r1, r2, bF, bB, key, w, a) {
       var dx = B.x - A.x, dy = B.y - A.y, dl = Math.hypot(dx, dy) || 1, nx = -dy / dl, ny = dx / dl;
-      ctx.fillStyle = "rgba(140,165,255," + a * 0.08 + ")"; ctx.beginPath(); // soft volume between the contours
+      ctx.fillStyle = "rgba(196,200,206," + a * 0.08 + ")"; ctx.beginPath(); // soft volume between the contours
       ctx.moveTo(A.x + nx * r1, A.y + ny * r1); ctx.quadraticCurveTo(A.x + dx * 0.45 + nx * r1 * (1.15 + bF), A.y + dy * 0.45 + ny * r1 * (1.15 + bF), B.x + nx * r2, B.y + ny * r2);
       ctx.lineTo(B.x - nx * r2, B.y - ny * r2); ctx.quadraticCurveTo(A.x + dx * 0.6 - nx * r1 * (1.1 + bB), A.y + dy * 0.6 - ny * r1 * (1.1 + bB), A.x - nx * r1, A.y - ny * r1); ctx.closePath(); ctx.fill();
       [[1, bF, 0.38], [-1, bB, 0.6]].forEach(function (sd, k) {
@@ -2664,7 +2714,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
 
       // soft body mass behind the lines, so he reads as a form rather than a wire
       var mass = ctx.createLinearGradient(S1.x, S1.y, P0.x, P0.y + L * 0.1);
-      mass.addColorStop(0, "rgba(140,165,255," + alpha * 0.22 + ")"); mass.addColorStop(1, "rgba(140,165,255,0.02)");
+      mass.addColorStop(0, "rgba(196,200,206," + alpha * 0.22 + ")"); mass.addColorStop(1, "rgba(196,200,206,0.02)");
       ctx.fillStyle = mass; ctx.beginPath(); ctx.moveTo(S1.x, S1.y); ctx.quadraticCurveTo(N0.x, N0.y - L * 0.02, S2.x, S2.y);
       ctx.quadraticCurveTo(out(lerp(S2, WR, 0.5), L * 0.03 * s0).x, out(lerp(S2, WR, 0.5), L * 0.03 * s0).y, WR.x, WR.y); ctx.lineTo(H2.x, H2.y); ctx.lineTo(H1.x, H1.y); ctx.lineTo(WL.x, WL.y);
       ctx.quadraticCurveTo(out(lerp(S1, WL, 0.5), L * 0.03 * s0).x, out(lerp(S1, WL, 0.5), L * 0.03 * s0).y, S1.x, S1.y); ctx.fill();
@@ -2686,7 +2736,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       var side = Math.max(0, 1 - Math.abs(S2.x - S1.x) / (L * 0.2 * s0));
       if (side > 0.05) [1, -1].forEach(function (sg, k) {
         var top = Pj(J(0, hipY - L * 0.345, sg * L * 0.035)), F = Pj(J(0, hipY - L * 0.27, sg * L * 0.075)), Wd = Pj(J(0, hipY - L * 0.12, sg * L * 0.05)), Bt = Pj(J(0, hipY + L * 0.01, sg * L * 0.06));
-        ctx.fillStyle = "rgba(140,165,255," + alpha * 0.16 * side + ")"; ctx.beginPath(); ctx.moveTo(N0.x, N0.y); ctx.quadraticCurveTo(F.x, F.y, Wd.x, Wd.y); ctx.lineTo(P0.x, P0.y); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "rgba(196,200,206," + alpha * 0.16 * side + ")"; ctx.beginPath(); ctx.moveTo(N0.x, N0.y); ctx.quadraticCurveTo(F.x, F.y, Wd.x, Wd.y); ctx.lineTo(P0.x, P0.y); ctx.closePath(); ctx.fill();
         sketch(ctx, top, F, Wd, w * 1.1, a * side, 80 + k);
         sketch(ctx, Wd, lerp(Wd, Bt, 0.5), Bt, w, a * side, 82 + k);
       });
@@ -2752,7 +2802,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       var hr = L * 0.048 * Hd.s, face = -syw, fs = face >= 0 ? 1 : -1, prof = Math.min(1, Math.abs(face) * 1.4);
       var rx = { x: -up.y * fs, y: up.x * fs };
       function Hp(u, v) { return { x: Hd.x + (rx.x * u * (0.55 + 0.45 * prof) + up.x * v) * hr, y: Hd.y + (rx.y * u * (0.55 + 0.45 * prof) + up.y * v) * hr }; }
-      ctx.fillStyle = "rgba(140,165,255," + alpha * 0.25 + ")"; ctx.beginPath(); ctx.arc(Hd.x, Hd.y, hr, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "rgba(196,200,206," + alpha * 0.25 + ")"; ctx.beginPath(); ctx.arc(Hd.x, Hd.y, hr, 0, 6.29); ctx.fill();
       // skull from the back of the jaw over the crown to the forehead
       brush(ctx, chaikin(chaikin([Hp(-0.35, -0.55), Hp(-0.95, -0.05), Hp(-0.85, 0.7), Hp(-0.1, 1.05), Hp(0.65, 0.8), Hp(0.9, 0.3)])), w, ink(a));
       var fw = w * 0.7, fa2 = a * (0.45 + 0.55 * prof);
@@ -2789,7 +2839,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       // fist: a closed mass wrapped round the grip
       var outline = Wl([[-1.25, 2.9], [-1.75, 2.0], [-1.8, 0.9], [-1.65, -0.35 * grip], [-1.1, -0.85 * grip], [-0.3, -0.9 * grip], [0.5, -0.88 * grip], [1.15, -0.75 * grip], [1.6, -0.3], [1.8, 0.7], [1.6, 1.9], [1.3, 2.85]]);
       var sm = chaikin(chaikin(outline));
-      ctx.fillStyle = "rgba(140,165,255," + fa * 0.28 + ")"; ctx.beginPath(); ctx.moveTo(sm[0].x, sm[0].y); sm.forEach(function (p) { ctx.lineTo(p.x, p.y); }); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(196,200,206," + fa * 0.28 + ")"; ctx.beginPath(); ctx.moveTo(sm[0].x, sm[0].y); sm.forEach(function (p) { ctx.lineTo(p.x, p.y); }); ctx.closePath(); ctx.fill();
       brush(ctx, sm, w * 1.15, ink(fa));
       brush(ctx, chaikin(Wl([[-1.65, 0.95], [-1.2, 1.25], [-0.8, 1.0], [-0.4, 1.25], [0.0, 1.0], [0.4, 1.25], [0.8, 1.0], [1.2, 1.2], [1.65, 0.95]])), w * 0.7, ink(fa * 0.6), false);
       [-0.8, -0.02, 0.75].forEach(function (a2, i) { brush(ctx, Wl([[a2, 0.9], [a2 + 0.05, 0.1], [a2, -0.75 * grip]]), w * 0.7, ink(fa * 0.7)); });
@@ -3110,7 +3160,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       // motion smear: faint copies of the last positions
       ctx.globalCompositeOperation = "lighter";
       for (var h = 0; h < trail.length; h++) {
-        var T = trail[h]; ctx.strokeStyle = "rgba(190,205,235," + (0.05 * (h + 1)) + ")"; ctx.lineWidth = 1;
+        var T = trail[h]; ctx.strokeStyle = "rgba(205,208,213," + (0.05 * (h + 1)) + ")"; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(T[0][0], T[0][1]); for (var g2 = 1; g2 < T.length; g2++) ctx.lineTo(T[g2][0], T[g2][1]); ctx.stroke();
       }
       ctx.globalCompositeOperation = "source-over";
@@ -3220,7 +3270,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       for (var e = 0; e < embers.length; e++) {
         var m = embers[e]; m.y += m.vy * dt * 0.06 * (U ? 1.6 : 3); m.sway += 0.01 * dt * 0.06;
         var x = m.x + Math.sin(m.sway) * 8, fl = m.a * (0.6 + 0.4 * Math.sin(now * 0.004 + m.sway * 3));
-        ctx.fillStyle = m.r > 1.3 ? "rgba(233,194,126," + fl + ")" : "rgba(185,205,255," + fl * 0.8 + ")";
+        ctx.fillStyle = m.r > 1.3 ? "rgba(233,194,126," + fl + ")" : "rgba(214,218,224," + fl * 0.8 + ")";
         ctx.beginPath(); ctx.arc(x, m.y, m.r, 0, 6.29); ctx.fill();
         if (m.y < -10) embers[e] = newEmber(false);
       }
