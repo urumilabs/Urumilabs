@@ -2393,6 +2393,8 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     if (document.activeElement && document.activeElement.closest && document.activeElement.closest(".mega")) document.activeElement.blur();
     closeMenu();
   }
+  // space to leave above the form: the real height of the sticky menu bar, plus a gap
+  function navGap() { var hd = document.querySelector(".site-header"); return (hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 90) + 24; }
   var REDUCE_NAV = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   // ?product=… on a link (in the hash or the address) preselects the enquiry type
   var PRODUCT_ENQUIRY = { profitery: "Profitery – free trial" };
@@ -2418,7 +2420,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       var sec = document.querySelector("main > section.active"), land = sec && sec.querySelector("[data-land]");
       if (land) setTimeout(function () {
         var top = land.getBoundingClientRect().top;
-        if (top > window.innerHeight * 0.45) window.scrollTo({ top: Math.max(0, window.scrollY + top - 110), behavior: REDUCE_NAV ? "auto" : "smooth" });
+        if (top > window.innerHeight * 0.45) window.scrollTo({ top: Math.max(0, window.scrollY + top - navGap()), behavior: REDUCE_NAV ? "auto" : "smooth" });
         var first = land.querySelector("input:not([type=hidden])");
         if (first && window.matchMedia("(pointer: fine)").matches) first.focus({ preventScroll: true });
       }, 60);
@@ -2431,7 +2433,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     if (!/product=/.test(location.search + h)) return;
     var sec = document.querySelector("main > section.active"), land = sec && sec.querySelector("[data-land]");
     if (!land) return;
-    setTimeout(function () { window.scrollTo({ top: Math.max(0, window.scrollY + land.getBoundingClientRect().top - 110), behavior: "auto" }); }, 120);
+    setTimeout(function () { window.scrollTo({ top: Math.max(0, window.scrollY + land.getBoundingClientRect().top - navGap()), behavior: "auto" }); }, 120);
   })();
 
   // enquiry type preselect from any "Book a demo" / "Request a pilot" link
