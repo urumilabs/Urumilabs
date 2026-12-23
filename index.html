@@ -1111,6 +1111,8 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
 .nav .mega-item-links a:hover { color: var(--band-fg); background: none; }
 .nav .mega-item-links a.mega-trial { color: #E7D3A8; }
 .nav .mega-item-links a.mega-trial:hover { color: #F1D18A; }
+.nav .mega-item-links a.mega-trial--shottrack { color: #C3CFFF; }
+.nav .mega-item-links a.mega-trial--shottrack:hover { color: #DCE4FF; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Urumi","url":"https://urumilabs.com/","logo":"https://urumilabs.com/favicon.svg"}
@@ -1157,7 +1159,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
     <canvas id="coil" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-copy" data-parallax="0.18">
-        <a class="pill-link" href="#profitery"><span class="pill-new">New</span>Profitery is in early access <span aria-hidden="true">→</span></a>
+        <a class="pill-link" href="#profitery"><span class="pill-new">New</span>Profitery is now available <span aria-hidden="true">→</span></a>
         <h1 class="mega-title">One forge.<br>Every kind of <span class="temper-text">work.</span></h1>
         <p class="lede">Focused software for VFX studios and growing businesses. Each product does one job well, and runs on real numbers.</p>
         <div class="btn-row">
@@ -1407,7 +1409,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
           <a class="btn btn--primary" data-link="profitery.trial" href="#contact?product=profitery">Start free trial</a>
           <a class="btn btn--ghost" data-link="profitery.download" href="#">Download for Windows</a>
         </div>
-        <p style="margin-top:18px"><span class="status status--early">Early access</span></p>
+        <p style="margin-top:18px"><span class="status status--available">Available</span></p>
       </div>
       <div data-render="screenshot" data-product="profitery" data-shot="pf-dashboard" data-live></div>
     </div>
@@ -1444,7 +1446,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
     <div class="wrap cta">
       <div style="display:grid;gap:12px">
         <h2>Run your business on real numbers.</h2>
-        <p class="muted">Profitery is in early access. Tell us about your business and we'll set you up.</p>
+        <p class="muted">Start a free trial. Tell us about your business and we'll set you up.</p>
       </div>
       <div class="btn-row"><a class="btn btn--primary" data-link="profitery.trial" href="#contact?product=profitery">Start free trial</a></div>
     </div>
@@ -1589,7 +1591,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
           <div class="field"><label for="f-company">Company or studio <span class="opt" id="company-opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization"><span class="err" id="e-company"></span></div>
           <div class="field"><label for="f-type">Enquiry type</label>
             <select id="f-type" name="type">
-              <option>General</option><option>ShotTrack demo</option><option>Profitery – free trial</option><option>Profitery early access</option><option>Partnership</option><option>Support</option><option>Other</option>
+              <option>General</option><option>ShotTrack demo</option><option>Profitery – free trial</option><option>Partnership</option><option>Support</option><option>Other</option>
             </select>
           </div>
         </div>
@@ -1613,7 +1615,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
     <h2>What we collect</h2>
     <ul><li>Details you send through the contact form: name, work email, company, enquiry type and message.</li><li>Basic, privacy-conscious usage statistics if analytics is enabled. [ANALYTICS_PROVIDER]</li></ul>
     <h2>Why we use it</h2>
-    <p>To reply to your enquiry, arrange demos and early access, and provide support. We do not sell personal data.</p>
+    <p>To reply to your enquiry, arrange demos and free trials, and provide support. We do not sell personal data.</p>
     <h2>How long we keep it</h2>
     <p>[RETENTION_PERIOD]</p>
     <h2>Who processes it</h2>
@@ -1765,8 +1767,10 @@ window.URUMI_CONFIG = {
       audience: "Producers, supervisors, coordinators, leads and artists",
       page: "#shottrack",
       cta: { label: "Book a demo", enquiry: "ShotTrack demo" },
+      menuLinks: true,                       // Sign in + Start free trial in the Products menu
       links: {
         trial: "https://console.urumilabs.com/signup", // studio sign-up for a free trial
+        signin: "#signin",                   // each studio has its own address, so Sign in goes to the sign-in page
         app: "",                             // each studio has its own address (<studio>.app.urumilabs.com), so no single link
         demo: "[SHOTTRACK_DEMO_URL]",       // leave as placeholder to use the on-site form
         download: ""                         // "" = no download button
@@ -1776,7 +1780,7 @@ window.URUMI_CONFIG = {
       id: "profitery",
       family: "business",
       name: "Profitery",
-      status: "early",
+      status: "available",
       tagline: "Business management for B2B companies",
       summary: "Know what every order earns. Sales, purchases, expenses and GST in one place, with margin by product, site and buyer.",
       platform: "Windows app, with cloud sync",
@@ -1797,14 +1801,14 @@ window.URUMI_CONFIG = {
   // Profitery product page content.
   profitery: {
     features: [
-      { group: "Sell", name: "Sales", status: "early", lead: "Lots, commission and GST on one screen.", body: "Record each sale by batch lot, with buyer commission, GST and e-invoice worked out as you go." },
-      { group: "Sell", name: "Margin on every order", status: "early", lead: "See what each order really earns.", body: "Cost and selling price side by side, after wastage and commission, so the margin on every order is clear." },
-      { group: "Buy", name: "Purchases and suppliers", status: "early", lead: "Know where your stock comes from.", body: "Record purchases by supplier and source, and compare what each one costs you over time." },
-      { group: "Buy", name: "Expenses", status: "early", lead: "Costs land where they belong.", body: "Costs that belong to goods reach each product's margin. General running costs are kept apart." },
-      { group: "Know", name: "Pulse", status: "early", lead: "What the week actually left.", body: "Revenue, contribution and operating result for the week, and which products made or lost the money." },
-      { group: "Know", name: "Profitability", status: "early", lead: "By product, site and buyer.", body: "Find the products, sites and buyers that earn, and the ones that quietly cost you." },
-      { group: "Team", name: "My day", status: "early", lead: "Each role sees its own work.", body: "Accountants, buyers and managers open to the tasks waiting on them. Every staff member has their own login." },
-      { group: "Team", name: "Bring your data", status: "early", lead: "From Tally, Zoho, Busy or a spreadsheet.", body: "Match your old system's columns once and import. A Windows app that keeps working offline and syncs to the cloud." }
+      { group: "Sell", name: "Sales", status: "available", lead: "Lots, commission and GST on one screen.", body: "Record each sale by batch lot, with buyer commission, GST and e-invoice worked out as you go." },
+      { group: "Sell", name: "Margin on every order", status: "available", lead: "See what each order really earns.", body: "Cost and selling price side by side, after wastage and commission, so the margin on every order is clear." },
+      { group: "Buy", name: "Purchases and suppliers", status: "available", lead: "Know where your stock comes from.", body: "Record purchases by supplier and source, and compare what each one costs you over time." },
+      { group: "Buy", name: "Expenses", status: "available", lead: "Costs land where they belong.", body: "Costs that belong to goods reach each product's margin. General running costs are kept apart." },
+      { group: "Know", name: "Pulse", status: "available", lead: "What the week actually left.", body: "Revenue, contribution and operating result for the week, and which products made or lost the money." },
+      { group: "Know", name: "Profitability", status: "available", lead: "By product, site and buyer.", body: "Find the products, sites and buyers that earn, and the ones that quietly cost you." },
+      { group: "Team", name: "My day", status: "available", lead: "Each role sees its own work.", body: "Accountants, buyers and managers open to the tasks waiting on them. Every staff member has their own login." },
+      { group: "Team", name: "Bring your data", status: "available", lead: "From Tally, Zoho, Busy or a spreadsheet.", body: "Match your old system's columns once and import. A Windows app that keeps working offline and syncs to the cloud." }
     ],
     screenshots: [
       { id: "pf-dashboard", src: "pf-pulse.webp", alt: "Profitery Pulse: the week's revenue, contribution and operating result, which products made money and which lost it", caption: "Pulse: what the week actually left, and which products made or lost the money." },
@@ -2124,7 +2128,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
           var soon = p.status === "coming";
           var item = '<a class="mega-item' + (soon ? " mega-item--soon" : "") + '" href="' + esc(p.page) + '"><span class="mega-item-top"><strong>' + (soon && isPh(p.name) ? "HR product" : pName(p)) + '</strong><span class="chip-status chip-status--' + p.status + '">' + esc(STATUS_LABEL[p.status]) + "</span></span><span>" + esc(p.tagline) + "</span></a>";
           if (!p.menuLinks) return item;
-          return '<div class="mega-item-wrap">' + item + '<div class="mega-item-links"><a data-link="' + esc(p.id) + '.signin" href="#signin">Sign in</a><a class="mega-trial" data-link="' + esc(p.id) + '.trial" href="#contact">Start free trial →</a></div></div>';
+          return '<div class="mega-item-wrap">' + item + '<div class="mega-item-links"><a data-link="' + esc(p.id) + '.signin" href="#signin">Sign in</a><a class="mega-trial mega-trial--' + esc(p.id) + '" data-link="' + esc(p.id) + '.trial" href="#contact">Start free trial →</a></div></div>';
         }).join("") + "</div>";
     }).join("");
     var feat = '<a class="mega-feature" href="#shottrack"><span class="eyebrow">Featured</span><b>Schedule a whole show in one click</b>' +
