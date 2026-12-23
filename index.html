@@ -1075,6 +1075,42 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
   :root:not([data-theme="light"]) .rail-card .chip-status--early { color: #F1D18A; background: rgba(241,209,138,0.12); }
 }
 
+
+/* ==== Sign in menu (top navigation) ==== */
+.nav-signin { position: relative; display: flex; }
+.nav .nav-signin-btn { gap: 6px; cursor: pointer; font-family: inherit; padding: 8px 12px; font-size: 0.93rem; line-height: 1; font-weight: 600; }
+.nav-signin-btn svg { transition: transform .2s; }
+.nav-signin.open .nav-signin-btn svg { transform: rotate(180deg); }
+.signin-menu { display: none; position: absolute; right: 0; top: calc(100% + 10px); z-index: 80; min-width: 250px; padding: 8px; gap: 4px;
+  background: #111114; border: 1px solid rgba(201,205,210,0.16); border-radius: 16px; box-shadow: 0 30px 60px -24px rgba(0,0,0,0.7); }
+.signin-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.nav .signin-menu a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; color: var(--band-fg); border: 0; }
+.nav .signin-menu a:hover, .nav .signin-menu a:focus-visible { background: rgba(205,208,213,0.08); }
+.signin-menu strong { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.93rem; }
+.signin-menu span { color: var(--band-muted); font-size: 0.8rem; padding-left: 16px; }
+.sm-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.sm-dot--st { background: linear-gradient(95deg, #9FB6FF, #4A63D8); }
+.sm-dot--pf { background: linear-gradient(95deg, #F1D18A, #D9944A); }
+.nav-signin.open .signin-menu { display: grid; animation: rise .18s ease both; }
+@media (min-width: 921px) and (hover: hover) {
+  .nav-signin:hover .signin-menu { display: grid; animation: rise .18s ease both; }
+}
+.nav-signin.suppress .signin-menu { display: none !important; }
+@media (max-width: 920px) {
+  .nav-signin { display: block; }
+  .nav-signin-btn { width: 100%; }
+  .signin-menu { position: static; min-width: 0; margin-top: 8px; box-shadow: none; }
+  .signin-menu::before { display: none; }
+  .nav .signin-menu a { padding: 12px; border-bottom: 0; }
+}
+
+/* ==== Products menu: quick links under Profitery ==== */
+.mega-item-wrap { display: grid; gap: 8px; }
+.mega-item-links { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0 14px; }
+.nav .mega-item-links a { padding: 0; background: none; font-size: 0.84rem; font-weight: 600; color: var(--band-muted); border-radius: 0; }
+.nav .mega-item-links a:hover { color: var(--band-fg); background: none; }
+.nav .mega-item-links a.mega-trial { color: #E7D3A8; }
+.nav .mega-item-links a.mega-trial:hover { color: #F1D18A; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Urumi","url":"https://urumilabs.com/","logo":"https://urumilabs.com/favicon.svg"}
@@ -1098,7 +1134,13 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
         <div class="mega" data-render="mega"></div>
       </div>
       <a href="#support">Support</a>
-      <a class="btn btn--ghost btn--sm" href="#signin">Sign in</a>
+      <div class="nav-signin">
+        <button class="btn btn--ghost btn--sm nav-signin-btn" type="button" aria-expanded="false" aria-controls="signin-menu">Sign in <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="signin-menu" id="signin-menu">
+          <a href="#signin"><strong><i class="sm-dot sm-dot--st" aria-hidden="true"></i>ShotTrack</strong><span>VFX production tracking</span></a>
+          <a data-link="profitery.signin" href="#signin"><strong><i class="sm-dot sm-dot--pf" aria-hidden="true"></i>Profitery</strong><span>Business management</span></a>
+        </div>
+      </div>
       <a class="btn btn--primary btn--sm" href="#contact" data-enquiry="General">Talk to us</a>
     </nav>
   </div>
@@ -1170,7 +1212,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
             <li>A login for every staff member, data synced to the cloud</li>
           </ul>
           <div class="btn-row">
-            <a class="btn btn--ink" href="#contact" data-enquiry="Profitery early access">Request early access</a>
+            <a class="btn btn--ink" data-link="profitery.trial" href="#contact?product=profitery">Start free trial</a>
             <a class="btn btn--outline" href="#profitery">Explore Profitery</a>
           </div>
         </div>
@@ -1362,7 +1404,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
         <h1>Know what every order earns.</h1>
         <p class="lede">Business management for B2B companies that buy, sell and run more than one site. Sales, purchases, expenses and GST in one place, with the real margin on every order and a login for every staff member.</p>
         <div class="btn-row" style="margin-top:28px">
-          <a class="btn btn--primary" href="#contact" data-enquiry="Profitery early access">Request early access</a>
+          <a class="btn btn--primary" data-link="profitery.trial" href="#contact?product=profitery">Start free trial</a>
           <a class="btn btn--ghost" data-link="profitery.download" href="#">Download for Windows</a>
         </div>
         <p style="margin-top:18px"><span class="status status--early">Early access</span></p>
@@ -1404,7 +1446,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
         <h2>Run your business on real numbers.</h2>
         <p class="muted">Profitery is in early access. Tell us about your business and we'll set you up.</p>
       </div>
-      <div class="btn-row"><a class="btn btn--primary" href="#contact" data-enquiry="Profitery early access">Request early access</a></div>
+      <div class="btn-row"><a class="btn btn--primary" data-link="profitery.trial" href="#contact?product=profitery">Start free trial</a></div>
     </div>
   </div>
 </section>
@@ -1422,7 +1464,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
   <div class="band band--soft">
     <div class="wrap support-cards">
       <div class="support-card"><span class="product-cat muted">Creative &amp; VFX</span><h3>ShotTrack</h3><p class="muted">Runs in your browser. Open your studio's own address, such as <strong>yourstudio.app.urumilabs.com</strong>, and sign in there.</p><p><a class="text-link" data-link="shottrack.trial" href="#">New studio? Start a free trial →</a></p></div>
-      <div class="support-card"><span class="product-cat muted">Business operations</span><h3>Profitery</h3><p class="muted">Open the Profitery app on your Windows computer and sign in there.</p><p><a class="btn btn--ghost btn--sm" data-link="profitery.download" href="#">Download for Windows</a></p></div>
+      <div class="support-card"><span class="product-cat muted">Business operations</span><h3>Profitery</h3><p class="muted">Sign in on the web, or open the Profitery app on your Windows computer.</p><p><a class="btn btn--ghost btn--sm" data-link="profitery.signin" href="#">Sign in to Profitery</a> <a class="btn btn--ghost btn--sm" data-link="profitery.download" href="#">Download for Windows</a></p></div>
       <div class="support-card"><span class="product-cat muted">Need help?</span><h3>Can't sign in</h3><p class="muted">Ask your admin to reset your login, or contact support.</p><p><a class="text-link" href="#contact" data-enquiry="Support">Contact support →</a></p></div>
     </div>
   </div>
@@ -1521,12 +1563,12 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
 </section>
 
 <!-- ================= CONTACT ================= -->
-<section data-page="contact" data-title="Contact · Urumi" data-desc="Contact Urumi: book a ShotTrack demo, request Profitery early access, or send a general enquiry.">
+<section data-page="contact" data-title="Contact · Urumi" data-desc="Contact Urumi: book a ShotTrack demo, start a Profitery free trial, or send a general enquiry.">
   <div class="band--deep page-head page-head--compact">
     <div class="wrap">
       <span class="eyebrow">Contact</span>
       <h1>Let's talk about your work.</h1>
-      <p class="lede">Book a ShotTrack demo, request Profitery early access, or ask us anything. We read every message.</p>
+      <p class="lede">Book a ShotTrack demo, start a Profitery free trial, or ask us anything. We read every message.</p>
     </div>
   </div>
   <div class="band">
@@ -1547,7 +1589,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
           <div class="field"><label for="f-company">Company or studio <span class="opt" id="company-opt">(optional)</span></label><input id="f-company" name="company" autocomplete="organization"><span class="err" id="e-company"></span></div>
           <div class="field"><label for="f-type">Enquiry type</label>
             <select id="f-type" name="type">
-              <option>General</option><option>ShotTrack demo</option><option>Profitery early access</option><option>Partnership</option><option>Support</option><option>Other</option>
+              <option>General</option><option>ShotTrack demo</option><option>Profitery – free trial</option><option>Profitery early access</option><option>Partnership</option><option>Support</option><option>Other</option>
             </select>
           </div>
         </div>
@@ -1644,6 +1686,14 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
  *   "coming"       – planned, coming soon
  */
 
+// ---- Profitery addresses: the ONLY place to change them ----
+// When Profitery moves off the test server, change signIn to
+// "https://profitery.urumilabs.com" and every Profitery sign-in link follows.
+window.PROFITERY_LINKS = {
+  signIn: "https://profitery-test.urumilabs.com",            // web sign-in (opens in the same tab)
+  trial: "https://urumilabs.com/#contact?product=profitery"  // free-trial request: contact form, Profitery preselected
+};
+
 window.URUMI_CONFIG = {
   company: {
     brand: "Urumi",
@@ -1732,9 +1782,12 @@ window.URUMI_CONFIG = {
       platform: "Windows app, with cloud sync",
       audience: "Owners, managers and staff",
       page: "#profitery",
-      cta: { label: "Request early access", enquiry: "Profitery early access" },
+      cta: { label: "Start free trial", enquiry: "Profitery – free trial" },
+      menuLinks: true,                       // adds Sign in + Start free trial under Profitery in the Products menu
       links: {
-        app: "",                             // desktop app: no web sign-in
+        trial: window.PROFITERY_LINKS.trial,   // set in PROFITERY_LINKS above
+        signin: window.PROFITERY_LINKS.signIn, // set in PROFITERY_LINKS above
+        app: "",
         demo: "",
         download: "[PROFITERY_DOWNLOAD_URL]" // Windows installer link
       }
@@ -2025,10 +2078,15 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   // data-link="<productId>.<app|demo|download>" reads that product's links in config.js
   function product(id) { return C.products.filter(function (p) { return p.id === id; })[0]; }
   function family(id) { return C.families.filter(function (f) { return f.id === id; })[0]; }
+  // https://urumilabs.com/#page links stay on the current site (also on Netlify previews)
+  function siteHref(url) {
+    var m = /^https?:\/\/(www\.)?urumilabs\.com\/?(#.*)$/i.exec(url || "");
+    return m ? m[2] : url;
+  }
   function wireLinks(root) {
     $all("[data-link]", root).forEach(function (el) {
       var parts = el.getAttribute("data-link").split("."), p = product(parts[0]), url = p && p.links ? p.links[parts[1]] : "";
-      if ((parts[1] === "download" || parts[1] === "app" || parts[1] === "trial") && (!url || isPh(url))) { el.hidden = true; return; }
+      if ((parts[1] === "download" || parts[1] === "app" || parts[1] === "trial" || parts[1] === "signin") && (!url || isPh(url))) { el.hidden = true; return; }
       if (parts[1] === "demo" && (!url || isPh(url))) return; // keep the on-site form
       if (!url || isPh(url)) {
         el.setAttribute("aria-disabled", "true");
@@ -2036,8 +2094,8 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
         el.addEventListener("click", function (e) { e.preventDefault(); });
         return;
       }
-      el.href = url;
-      if (parts[1] !== "trial") { el.target = "_blank"; el.rel = "noopener"; } // sign-up opens in the same tab, like the rest of the journey
+      el.href = siteHref(url);
+      if (parts[1] !== "trial" && parts[1] !== "signin") { el.target = "_blank"; el.rel = "noopener"; } // sign-up and sign-in open in the same tab
       el.removeAttribute("data-enquiry");
     });
   }
@@ -2054,7 +2112,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   function pName(p) { return val(p.name); }
   function ctaLink(p, cls) {
     var t = p.links && p.links.trial;
-    if (t && !isPh(t)) return '<a class="' + cls + '" href="' + esc(t) + '">Start free trial</a>';
+    if (t && !isPh(t)) return '<a class="' + cls + '" href="' + esc(siteHref(t)) + '">Start free trial</a>';
     return '<a class="' + cls + '" href="#contact" data-enquiry="' + esc(p.cta.enquiry) + '">' + esc(p.cta.label) + "</a>";
   }
 
@@ -2064,7 +2122,9 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
       return '<div class="mega-col"><div class="mega-head">' + famIcon(f) + '<span><b>' + esc(f.name) + "</b><small>" + esc(f.menu || f.summary) + "</small></span></div>" +
         productsOf(f.id).map(function (p) {
           var soon = p.status === "coming";
-          return '<a class="mega-item' + (soon ? " mega-item--soon" : "") + '" href="' + esc(p.page) + '"><span class="mega-item-top"><strong>' + (soon && isPh(p.name) ? "HR product" : pName(p)) + '</strong><span class="chip-status chip-status--' + p.status + '">' + esc(STATUS_LABEL[p.status]) + "</span></span><span>" + esc(p.tagline) + "</span></a>";
+          var item = '<a class="mega-item' + (soon ? " mega-item--soon" : "") + '" href="' + esc(p.page) + '"><span class="mega-item-top"><strong>' + (soon && isPh(p.name) ? "HR product" : pName(p)) + '</strong><span class="chip-status chip-status--' + p.status + '">' + esc(STATUS_LABEL[p.status]) + "</span></span><span>" + esc(p.tagline) + "</span></a>";
+          if (!p.menuLinks) return item;
+          return '<div class="mega-item-wrap">' + item + '<div class="mega-item-links"><a data-link="' + esc(p.id) + '.signin" href="#signin">Sign in</a><a class="mega-trial" data-link="' + esc(p.id) + '.trial" href="#contact">Start free trial →</a></div></div>';
         }).join("") + "</div>";
     }).join("");
     var feat = '<a class="mega-feature" href="#shottrack"><span class="eyebrow">Featured</span><b>Schedule a whole show in one click</b>' +
@@ -2326,9 +2386,19 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     closeMenu();
   }
   var REDUCE_NAV = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // ?product=… on a link (in the hash or the address) preselects the enquiry type
+  var PRODUCT_ENQUIRY = { profitery: "Profitery – free trial" };
+  function presetProduct(qs) {
+    var m = /(?:^|[?&])product=([a-z-]+)/i.exec(qs || ""), want = m && PRODUCT_ENQUIRY[m[1].toLowerCase()];
+    var sel = document.getElementById("f-type");
+    if (want && sel) { sel.value = want; if (typeof syncCompany === "function") syncCompany(); }
+  }
   function route(scroll) {
-    var h = (location.hash || "").replace(/^#/, "");
+    var h = (location.hash || "").replace(/^#/, ""), q = h.indexOf("?");
+    var qs = q >= 0 ? h.slice(q + 1) : "";
+    if (q >= 0) h = h.slice(0, q);
     show(h || "home");
+    presetProduct(qs || location.search.replace(/^\?/, ""));
     if (scroll) {
       // a visible response to every click: the new page rises in and a light sweeps the top edge
       var act = document.querySelector("main > section.active");
@@ -2350,6 +2420,8 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
 
   // enquiry type preselect from any "Book a demo" / "Request a pilot" link
   document.addEventListener("click", function (e) {
+    var pl = e.target.closest && e.target.closest('a[href*="product="]');
+    if (pl) { var ph = pl.getAttribute("href"); setTimeout(function () { presetProduct(ph.slice(ph.indexOf("?") + 1)); }, 0); }
     var a = e.target.closest && e.target.closest("[data-enquiry]");
     if (!a) return;
     var sel = document.getElementById("f-type");
@@ -2366,6 +2438,17 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     item.classList.add("suppress"); if (document.activeElement) document.activeElement.blur();
     item.addEventListener("pointerleave", function un() { item.classList.remove("suppress"); item.removeEventListener("pointerleave", un); });
   });
+  // Sign in menu: opens on hover (desktop) or tap/click, closes on choice, outside click or Escape
+  var signin = document.querySelector(".nav-signin"), signinBtn = signin && signin.querySelector(".nav-signin-btn");
+  function setSignin(open) { if (!signin) return; signin.classList.toggle("open", open); signinBtn.setAttribute("aria-expanded", String(open)); }
+  if (signinBtn) signinBtn.addEventListener("click", function (e) { e.stopPropagation(); setSignin(!signin.classList.contains("open")); });
+  document.addEventListener("click", function (e) {
+    if (!signin) return;
+    if (e.target.closest && e.target.closest(".signin-menu a")) { setSignin(false); signin.classList.add("suppress"); if (document.activeElement) document.activeElement.blur();
+      signin.addEventListener("pointerleave", function un() { signin.classList.remove("suppress"); signin.removeEventListener("pointerleave", un); }); return; }
+    if (!(e.target.closest && e.target.closest(".nav-signin"))) setSignin(false);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setSignin(false); });
   function closeMenu() { if (nav) nav.classList.remove("open"); if (menuBtn) menuBtn.setAttribute("aria-expanded", "false"); }
   if (menuBtn) menuBtn.addEventListener("click", function () {
     var open = !nav.classList.contains("open");
@@ -2396,7 +2479,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   var form = document.getElementById("contact-form");
   var typeSel = document.getElementById("f-type");
   function syncCompany() {
-    var need = typeSel && /demo|access|Partnership/i.test(typeSel.value);
+    var need = typeSel && /demo|access|trial|Partnership/i.test(typeSel.value);
     var opt = document.getElementById("company-opt");
     if (opt) opt.textContent = need ? "(required)" : "(optional)";
     var c = document.getElementById("f-company"); if (c) c.required = !!need;
