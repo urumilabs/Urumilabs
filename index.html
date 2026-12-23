@@ -1214,7 +1214,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
             <li>A login for every staff member, data synced to the cloud</li>
           </ul>
           <div class="btn-row">
-            <a class="btn btn--ink" data-link="profitery.trial" href="#contact?product=profitery">Start free trial</a>
+            <a class="btn btn--ink" data-link="profitery.trial" href="/?product=profitery#contact">Start free trial</a>
             <a class="btn btn--outline" href="#profitery">Explore Profitery</a>
           </div>
         </div>
@@ -1406,7 +1406,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
         <h1>Know what every order earns.</h1>
         <p class="lede">Business management for B2B companies that buy, sell and run more than one site. Sales, purchases, expenses and GST in one place, with the real margin on every order and a login for every staff member.</p>
         <div class="btn-row" style="margin-top:28px">
-          <a class="btn btn--primary" data-link="profitery.trial" href="#contact?product=profitery">Start free trial</a>
+          <a class="btn btn--primary" data-link="profitery.trial" href="/?product=profitery#contact">Start free trial</a>
           <a class="btn btn--ghost" data-link="profitery.download" href="#">Download for Windows</a>
         </div>
         <p style="margin-top:18px"><span class="status status--available">Available</span></p>
@@ -1448,7 +1448,7 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
         <h2>Run your business on real numbers.</h2>
         <p class="muted">Start a free trial. Tell us about your business and we'll set you up.</p>
       </div>
-      <div class="btn-row"><a class="btn btn--primary" data-link="profitery.trial" href="#contact?product=profitery">Start free trial</a></div>
+      <div class="btn-row"><a class="btn btn--primary" data-link="profitery.trial" href="/?product=profitery#contact">Start free trial</a></div>
     </div>
   </div>
 </section>
@@ -1689,11 +1689,11 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
  */
 
 // ---- Profitery addresses: the ONLY place to change them ----
-// When Profitery moves off the test server, change both to
-// "https://profitery.urumilabs.com" and every Profitery link follows.
+// When Profitery moves off the test server, change signIn to
+// "https://profitery.urumilabs.com" and every Profitery sign-in link follows.
 window.PROFITERY_LINKS = {
   signIn: "https://profitery-test.urumilabs.com",            // web sign-in (opens in the same tab)
-  trial: "https://profitery-test.urumilabs.com"              // Start free trial opens the Profitery app (same tab)
+  trial: "https://urumilabs.com/?product=profitery#contact"  // free-trial enquiry: contact form, Profitery preselected
 };
 
 window.URUMI_CONFIG = {
@@ -2082,10 +2082,14 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   // data-link="<productId>.<app|demo|download>" reads that product's links in config.js
   function product(id) { return C.products.filter(function (p) { return p.id === id; })[0]; }
   function family(id) { return C.families.filter(function (f) { return f.id === id; })[0]; }
-  // https://urumilabs.com/#page links stay on the current site (also on Netlify previews)
+  // urumilabs.com links stay on the current site (also on Netlify previews):
+  // https://urumilabs.com/?product=profitery#contact -> /?product=profitery#contact
+  // https://urumilabs.com/#page -> #page
   function siteHref(url) {
-    var m = /^https?:\/\/(www\.)?urumilabs\.com\/?(#.*)$/i.exec(url || "");
-    return m ? m[2] : url;
+    var m = /^https?:\/\/(www\.)?urumilabs\.com(\/[^#]*)?(#.*)?$/i.exec(url || "");
+    if (!m) return url;
+    var path = m[2] || "/";
+    return (path === "/" && m[3]) ? m[3] : path + (m[3] || "");
   }
   function wireLinks(root) {
     $all("[data-link]", root).forEach(function (el) {
@@ -2134,7 +2138,7 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     var feat = '<a class="mega-feature" href="#shottrack"><span class="eyebrow">Featured</span><b>Schedule a whole show in one click</b>' +
       '<span class="mega-bars" aria-hidden="true"><i style="width:46%"></i><i style="width:68%;margin-left:12%"></i><i style="width:54%;margin-left:30%"></i></span><span class="mega-feature-link">Smart plan in ShotTrack →</span></a>';
     el.innerHTML = '<div class="wrap mega-grid"><div class="mega-cols">' + cols + "</div>" + feat + '</div>' +
-      '<div class="wrap mega-foot"><a href="#products">See all products by family →</a><span><a href="#signin">Sign in to your app</a><a href="#profitery">Download Profitery</a></span></div>';
+      '<div class="wrap mega-foot"><a href="#products">See all products by family →</a><span><a href="#signin">Sign in to your app</a><a data-link="profitery.download" href="#profitery">Download Profitery</a></span></div>';
   };
 
   // Home: product cards rising over the hero, one per product
@@ -2402,7 +2406,8 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
     var qs = q >= 0 ? h.slice(q + 1) : "";
     if (q >= 0) h = h.slice(0, q);
     show(h || "home");
-    presetProduct(qs || location.search.replace(/^\?/, ""));
+    // the address-bar ?product= only counts on first load, so later clicks (e.g. "Book a demo") aren't overridden
+    presetProduct(qs || (scroll ? "" : location.search.replace(/^\?/, "")));
     if (scroll) {
       // a visible response to every click: the new page rises in and a light sweeps the top edge
       var act = document.querySelector("main > section.active");
@@ -2421,6 +2426,13 @@ window.URUMI_SEQ = {"dt": 0.2, "ax": 181, "ay": 262, "hands": [[119, 156, -0.2, 
   }
   window.addEventListener("hashchange", function () { route(true); });
   route(false);
+  (function landFromSharedLink() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (!/product=/.test(location.search + h)) return;
+    var sec = document.querySelector("main > section.active"), land = sec && sec.querySelector("[data-land]");
+    if (!land) return;
+    setTimeout(function () { window.scrollTo({ top: Math.max(0, window.scrollY + land.getBoundingClientRect().top - 110), behavior: "auto" }); }, 120);
+  })();
 
   // enquiry type preselect from any "Book a demo" / "Request a pilot" link
   document.addEventListener("click", function (e) {
