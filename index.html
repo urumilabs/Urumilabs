@@ -1113,6 +1113,10 @@ section[data-page="shottrack"] .page-head::after, section[data-page="profitery"]
 .nav .mega-item-links a.mega-trial:hover { color: #F1D18A; }
 .nav .mega-item-links a.mega-trial--shottrack { color: #C3CFFF; }
 .nav .mega-item-links a.mega-trial--shottrack:hover { color: #DCE4FF; }
+
+/* Hide the "Powered by Netlify" badge Netlify adds on free-plan sites.
+   (This team may turn it off: Project configuration > General > Powered by Netlify badge.) */
+iframe#nl-badge-frame { display: none !important; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Urumi","url":"https://urumilabs.com/","logo":"https://urumilabs.com/favicon.svg"}
